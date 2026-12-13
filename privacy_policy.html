@@ -2,10 +2,11 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="PillTime 隐私政策 - 了解我们如何保护您的用药数据安全。" />
   <meta name="theme-color" content="#3c71c1" />
   <title>隐私政策 - Privacy Policy | PillTime</title>
+
   <style>
     :root {
       --brand: #3c71c1;
@@ -21,7 +22,9 @@
       --radius: 14px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     html {
       -webkit-text-size-adjust: 100%;
@@ -29,7 +32,10 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", "Helvetica Neue", Helvetica, Arial,
+        "PingFang SC", "Hiragino Sans GB",
+        "Microsoft YaHei", sans-serif;
       background-color: var(--bg);
       margin: 0;
       padding: 0;
@@ -39,7 +45,8 @@
       overflow-wrap: break-word;
     }
 
-    /* language selector */
+    /* Language selector */
+
     .lang-selector {
       position: sticky;
       top: 0;
@@ -49,9 +56,10 @@
       justify-content: center;
       gap: 10px;
       padding: 12px 16px;
-      background: rgba(255,255,255,0.92);
+      padding-top: max(12px, env(safe-area-inset-top));
+      background: rgba(255, 255, 255, 0.92);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(60,113,193,0.07);
+      box-shadow: 0 2px 10px rgba(60, 113, 193, 0.07);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
@@ -84,16 +92,17 @@
     .lang-selector select:focus-visible {
       outline: none;
       border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(60,113,193,0.16);
+      box-shadow: 0 0 0 3px rgba(60, 113, 193, 0.16);
     }
 
-    /* container */
+    /* Main container */
+
     .container {
       max-width: 860px;
       margin: 26px auto 48px;
       padding: 34px 28px;
       background-color: var(--card);
-      box-shadow: 0 8px 30px rgba(60,113,193,0.08);
+      box-shadow: 0 8px 30px rgba(60, 113, 193, 0.08);
       border-radius: 20px;
     }
 
@@ -141,12 +150,27 @@
       margin-top: 6px;
     }
 
-    li { margin-bottom: 8px; }
-    strong { color: var(--brand-dark); }
-    a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; word-break: break-word; }
-    a:hover { color: var(--brand-dark); }
+    li {
+      margin-bottom: 8px;
+    }
 
-    /* highlight box */
+    strong {
+      color: var(--brand-dark);
+    }
+
+    a {
+      color: var(--brand);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: break-word;
+    }
+
+    a:hover {
+      color: var(--brand-dark);
+    }
+
+    /* Highlight box */
+
     .highlight-box {
       background-color: var(--highlight-bg);
       border-left: 4px solid var(--highlight-border);
@@ -155,9 +179,16 @@
       border-radius: 0 var(--radius) var(--radius) 0;
     }
 
-    .highlight-box p:last-child { margin-bottom: 0; }
+    .highlight-box p:first-child {
+      margin-top: 0;
+    }
 
-    /* tables */
+    .highlight-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Tables */
+
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -188,88 +219,225 @@
       font-weight: 650;
     }
 
-    tr:nth-child(even) { background-color: #f9fafc; }
+    th:first-child,
+    td:first-child {
+      width: 26%;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9fafc;
+    }
 
     .company-name {
       color: var(--brand);
       font-weight: 600;
     }
 
-    /* language sections */
-    .lang-content { display: none; }
-    .lang-content.active { display: block; animation: fadeIn .25s ease; }
+    /* Language sections */
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to   { opacity: 1; transform: translateY(0); }
+    .lang-content {
+      display: none;
     }
 
-    /* responsive */
+    .lang-content.active {
+      display: block;
+      animation: fadeIn .25s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive layout */
+
+    @media (max-width: 900px) {
+      .container {
+        margin-left: 16px;
+        margin-right: 16px;
+      }
+    }
+
     @media (max-width: 560px) {
       .lang-selector {
         flex-direction: column;
         gap: 6px;
         padding: 10px 14px;
+        padding-top: max(10px, env(safe-area-inset-top));
       }
-      .lang-selector label { font-size: 14px; }
-      .lang-selector select { width: 100%; max-width: 320px; }
+
+      .lang-selector label {
+        font-size: 14px;
+      }
+
+      .lang-selector select {
+        width: 100%;
+        max-width: 320px;
+      }
 
       .container {
         margin: 0 auto;
         border-radius: 0;
         padding: 22px 18px;
+        padding-bottom: max(22px, env(safe-area-inset-bottom));
         box-shadow: none;
       }
 
-      h1 { font-size: 24px; }
-      h2 { font-size: 19px; }
-      h3 { font-size: 17px; }
-      p, li, th, td { font-size: 15px; }
+      h1 {
+        font-size: 24px;
+      }
 
-      .highlight-box { padding: 14px; }
+      h2 {
+        font-size: 19px;
+      }
+
+      h3 {
+        font-size: 17px;
+      }
+
+      p, li, th, td {
+        font-size: 15px;
+      }
+
+      .highlight-box {
+        padding: 14px;
+      }
     }
 
+    /* Accessibility */
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .lang-content.active {
+        animation: none;
+      }
+    }
+
+    /* Print */
+
     @media print {
-      .lang-selector { display: none; }
-      body { background-color: #fff; }
-      .container { box-shadow: none; margin: 0; padding: 20px; max-width: none; border-radius: 0; }
-      a { color: #000; }
-      .lang-content { display: none !important; }
-      .lang-content.active { display: block !important; }
+      .lang-selector {
+        display: none;
+      }
+
+      body {
+        background-color: #fff;
+      }
+
+      .container {
+        box-shadow: none;
+        margin: 0;
+        padding: 20px;
+        max-width: none;
+        border-radius: 0;
+      }
+
+      a {
+        color: #000;
+      }
+
+      .lang-content {
+        display: none !important;
+      }
+
+      .lang-content.active {
+        display: block !important;
+        animation: none;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+      }
+
+      table {
+        min-width: 0;
+      }
     }
   </style>
 </head>
+
 <body>
+
+  <!-- Language selector -->
+
   <div class="lang-selector">
-    <label for="lang-select">🌐 选择语言 / Language</label>
-    <select id="lang-select" onchange="switchLang(this.value)" aria-label="Select language">
+    <label for="lang-select" id="lang-label">
+      🌐 选择语言 / Language
+    </label>
+
+    <select
+      id="lang-select"
+      onchange="switchLang(this.value)"
+      aria-label="Select language"
+    >
       <option value="zh">简体中文</option>
       <option value="zh-tw">繁體中文</option>
       <option value="en">English</option>
     </select>
   </div>
 
-  <div class="container">
-    <!-- ===================== 简体中文 ===================== -->
-    <section class="lang-content" id="zh" lang="zh-CN">
+  <main class="container">
+
+    <!-- ========================================
+         简体中文
+    ========================================= -->
+
+    <section class="lang-content active" id="zh" lang="zh-CN">
+
       <h1>PillTime 隐私政策</h1>
-      <p class="update">最后更新时间：2026年10月28日</p>
+
+      <p class="update">
+        最后更新时间：2026年10月28日
+      </p>
 
       <div class="highlight-box">
-        <p><strong>重要提示：</strong>我们非常重视您的隐私。PillTime 是一款本地应用，所有数据均存储在您的设备本地，我们不会将您的个人信息上传到任何服务器。</p>
+        <p>
+          <strong>重要提示：</strong>
+          我们非常重视您的隐私。PillTime 是一款本地应用，
+          所有数据均存储在您的设备本地，
+          我们不会将您的个人信息上传到服务器。
+        </p>
       </div>
 
       <h2>1. 我们收集的信息</h2>
+
       <p>PillTime 收集的信息包括：</p>
+
       <ul>
-        <li><strong>药品信息：</strong>您输入的药品名称、剂量、用药时间等</li>
-        <li><strong>用药记录与提醒设置</strong></li>
-        <li><strong>应用使用偏好：</strong>如老年模式、提醒次数等</li>
-        <li><strong>药品照片（可选）：</strong>用于识别药品名称和记录药品外观</li>
+        <li>
+          <strong>药品信息：</strong>
+          您输入的药品名称、剂量、用药时间等
+        </li>
+        <li>
+          <strong>用药记录与提醒设置</strong>
+        </li>
+        <li>
+          <strong>应用使用偏好设置：</strong>
+          如老年模式、提醒次数等
+        </li>
+        <li>
+          <strong>药品照片（可选）：</strong>
+          用于识别药品名称和记录药品外观
+        </li>
       </ul>
-      <p>所有数据均存储在您的设备本地，我们不会将您的个人信息上传到任何服务器。</p>
+
+      <p>
+        所有数据均存储在您的设备本地，
+        我们不会将您的个人信息上传到服务器。
+      </p>
 
       <h2>2. 订阅信息</h2>
+
       <ul>
         <li>订阅功能通过 Apple App Store 处理</li>
         <li>我们不会收集、存储或处理您的支付信息</li>
@@ -278,33 +446,64 @@
       </ul>
 
       <h2>3. 图片信息</h2>
+
       <ul>
-        <li>扫描或拍摄的药品图片仅用于识别药品名称</li>
+        <li>扫描或拍摄的药品照片仅用于识别药品名称</li>
         <li>图片存储在应用沙盒中，不会保存到系统相册</li>
-        <li>图片不会上传到服务器或与第三方共享</li>
+        <li>图片不会上传到服务器或与第三方分享</li>
         <li>您可以随时删除药品照片</li>
       </ul>
 
       <h2>4. 数据安全存储</h2>
+
       <p>您的所有数据都安全地存储在您的设备上：</p>
+
       <ul>
-        <li>敏感数据使用 <strong>AES-GCM 加密算法</strong>保护</li>
-        <li>加密密钥存储在 <strong>iOS Keychain</strong> 中，受设备级安全保护</li>
-        <li>每次加密使用唯一的随机数（Nonce），确保数据安全</li>
-        <li>数据包含版本号和校验和，确保数据完整性</li>
+        <li>
+          使用 <strong>AES-GCM 加密算法</strong>保护敏感数据
+        </li>
+        <li>
+          加密密钥存储在 <strong>iOS Keychain</strong> 中，
+          使用设备级安全保护
+        </li>
+        <li>
+          每次加密使用唯一的随机数（Nonce），确保数据安全
+        </li>
+        <li>
+          数据包含版本号和校验和，确保数据完整性
+        </li>
       </ul>
 
       <h2>5. iCloud 备份</h2>
+
       <ul>
-        <li>所有用户数据已配置为排除 iCloud 备份</li>
-        <li>您的用药数据不会自动备份到 iCloud</li>
-        <li>这确保您的隐私数据不会被意外同步到其他设备</li>
-        <li>如果您需要备份数据，请使用应用内的导出功能</li>
+        <li>
+          PillTime 不提供用药数据的 iCloud 同步功能
+        </li>
+        <li>
+          应用为存储的用药数据、设置、照片及应用共享数据
+          设置了系统备份排除标记
+        </li>
+        <li>
+          备份与恢复由 iOS 管理。
+          排除标记无法保证数据绝不出现在备份中，
+          也不会删除已有备份中的数据
+        </li>
+        <li>
+          如果您需要备份数据，请使用应用内的导出功能
+        </li>
       </ul>
-      <p><strong>我们不会访问、收集或传输您的任何个人健康信息。</strong></p>
+
+      <p>
+        <strong>
+          我们不会访问、收集或传输您的任何个人健康信息。
+        </strong>
+      </p>
 
       <h2>6. 数据使用目的</h2>
+
       <p>PillTime 使用您的数据仅用于：</p>
+
       <ul>
         <li>提供用药提醒功能</li>
         <li>生成用药记录和统计</li>
@@ -312,16 +511,26 @@
       </ul>
 
       <h2>7. 数据分析</h2>
+
       <ul>
         <li>我们记录应用使用情况以改善用户体验</li>
         <li>当前所有分析数据仅存储在您的设备本地</li>
         <li>我们不会将分析数据上传到服务器</li>
-        <li>如果未来集成第三方分析服务，我们将更新本隐私政策并通知您</li>
+        <li>
+          如果未来集成第三方分析服务，
+          我们将更新此隐私政策并通知您
+        </li>
       </ul>
-      <p>我们不会将您的数据用于任何其他目的，也不会与第三方共享。</p>
+
+      <p>
+        我们不会将您的数据用于任何其他目的，
+        也不会与第三方分享。
+      </p>
 
       <h2>8. 安全措施</h2>
+
       <p>我们采取以下措施保护您的数据安全：</p>
+
       <ul>
         <li>本地加密存储（AES-GCM 算法）</li>
         <li>加密密钥存储在 iOS Keychain 中</li>
@@ -331,155 +540,350 @@
       </ul>
 
       <h2>9. 权限使用</h2>
+
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>权限</th><th>用途</th></tr>
+            <tr>
+              <th scope="col">权限</th>
+              <th scope="col">用途</th>
+            </tr>
           </thead>
+
           <tbody>
-            <tr><td><strong>通知权限</strong></td><td>用于发送用药提醒。通知内容仅包含您输入的药品信息</td></tr>
-            <tr><td><strong>闹钟权限</strong></td><td>在 iOS 26 及更高版本中，用于在您设定的用药时间播放系统闹钟。闹钟仅包含提醒您服药所需的信息，不会读取您的其他闹钟</td></tr>
-            <tr><td><strong>相机权限</strong></td><td>用于扫描药品标签以识别药品名称及拍摄药品照片。扫描和拍摄的图片仅存储在应用内，不会保存到系统相册</td></tr>
-            <tr><td><strong>相册权限（读取）</strong></td><td>用于从相册选择药品照片。我们只读取您主动选择的照片，不会访问其他照片</td></tr>
+            <tr>
+              <td><strong>通知权限</strong></td>
+              <td>
+                用于发送用药提醒，
+                通知内容仅包含您输入的药品信息。
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>闹钟权限</strong></td>
+              <td>
+                在 iOS 26 及以上系统中，
+                用于按您设置的用药时间响起系统闹钟。
+                闹钟只包含提醒您服药所需的信息，
+                不会读取其他闹钟。
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>相机权限</strong></td>
+              <td>
+                用于扫描药品标签识别药品名称，
+                以及拍摄药品照片。
+                扫描和拍摄的图片仅存储在应用内，
+                不会保存到系统相册。
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>相册权限（读取）</strong></td>
+              <td>
+                用于从相册选择药品照片。
+                我们只会读取您主动选择的照片，
+                不会访问其他照片。
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>
+
       <p>您的隐私和安全是我们的首要考虑。</p>
 
       <h2>10. 跨应用和跨网站追踪</h2>
+
       <ul>
         <li>本应用不会进行跨应用或跨网站追踪</li>
-        <li>我们不会使用 Apple 的 App Tracking Transparency (ATT) 框架请求追踪权限</li>
-        <li>我们不会与第三方共享您的数据用于广告追踪目的</li>
-        <li>应用内不显示广告，也不会收集数据用于广告投放</li>
+        <li>
+          我们不会使用 Apple 的
+          App Tracking Transparency (ATT)
+          框架请求追踪权限
+        </li>
+        <li>
+          我们不会与第三方共享您的数据用于广告追踪目的
+        </li>
+        <li>
+          应用内不显示广告，也不会收集数据用于广告投放
+        </li>
       </ul>
 
       <h2>11. 广告服务</h2>
+
       <ul>
         <li>本应用不包含任何广告</li>
-        <li>我们不会使用任何第三方广告服务（如 AdMob、Google Mobile Ads 等）</li>
-        <li>我们不会收集数据用于广告投放或个性化广告</li>
-        <li>应用内不会显示推广内容或第三方广告</li>
+        <li>
+          我们不会使用任何第三方广告服务
+          （如 AdMob、Google Mobile Ads 等）
+        </li>
+        <li>
+          我们不会收集数据用于广告投放或个性化广告
+        </li>
+        <li>
+          应用内不会显示推广内容或第三方广告
+        </li>
       </ul>
 
       <h2>12. 第三方服务</h2>
+
       <h3>Apple StoreKit</h3>
+
       <ul>
-        <li>我们使用 Apple StoreKit 处理应用内购买和订阅</li>
+        <li>
+          我们使用 Apple StoreKit 处理应用内购买和订阅
+        </li>
         <li>订阅相关的交易信息由 Apple 处理</li>
         <li>我们不会访问您的 Apple ID 或支付信息</li>
-        <li>有关 Apple 如何处理您的数据，请参阅 <a href="https://www.apple.com/privacy/" target="_blank" rel="noopener">Apple 隐私政策</a></li>
+        <li>
+          有关 Apple 如何处理您的数据，请参阅
+          <a
+            href="https://www.apple.com/privacy/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Apple 隐私政策</a>
+        </li>
       </ul>
+
       <h3>其他第三方服务</h3>
+
       <ul>
         <li>当前未使用其他第三方服务</li>
-        <li>如果未来集成第三方服务，我们将更新本隐私政策并通知您</li>
+        <li>
+          如果未来集成第三方服务，
+          我们将更新此隐私政策并通知您
+        </li>
       </ul>
 
       <h2>13. 您的权利</h2>
+
       <p>您对自己的数据拥有完全控制权：</p>
+
       <ul>
-        <li>可以在应用内逐条删除药品及其相关记录，或卸载应用以清除本地存储的数据</li>
+        <li>
+          可以在应用内逐项删除药品及相关用药记录，
+          也可以卸载应用以清除本地保存的数据
+        </li>
         <li>可以导出您的用药记录（JSON 格式）</li>
         <li>可以随时停止使用应用</li>
-        <li>可以在系统设置中管理通知和闹钟权限</li>
+        <li>
+          可以在系统设置中管理通知权限和闹钟权限
+        </li>
         <li>可以取消订阅（通过 App Store 设置）</li>
       </ul>
 
       <h2>14. 数据删除</h2>
+
       <ul>
-        <li>删除应用将清除所有本地存储的数据，包括：药品信息、用药记录、提醒设置、应用偏好设置</li>
+        <li>
+          删除应用将清除所有本地存储的数据，包括：
+          <ul>
+            <li>药品信息</li>
+            <li>用药记录</li>
+            <li>提醒设置</li>
+            <li>应用偏好设置</li>
+          </ul>
+        </li>
         <li>删除的数据无法恢复，请谨慎操作</li>
-        <li>订阅信息由 Apple 管理，删除应用不会影响您的订阅状态</li>
+        <li>
+          订阅信息由 Apple 管理，
+          删除应用不会影响您的订阅状态
+        </li>
       </ul>
 
       <h2>15. 联系我们</h2>
-      <p>如果您对隐私政策有任何疑问，请通过以下方式联系我们：</p>
+
+      <p>
+        如果您对隐私政策有任何疑问，
+        请通过以下方式联系我们：
+      </p>
+
       <ul>
         <li>应用内反馈功能</li>
-        <li>邮箱：<a href="mailto:chenyisy@gmail.com">chenyisy@gmail.com</a></li>
+        <li>
+          邮箱：
+          <a href="mailto:chenyisy@gmail.com">
+            chenyisy@gmail.com
+          </a>
+        </li>
       </ul>
+
       <p>我们会及时回复您的咨询。</p>
 
       <h2>16. 法律管辖</h2>
-      <p>本隐私政策受中华人民共和国法律管辖。如发生争议，双方应友好协商解决；协商不成的，任何一方均可向有管辖权的人民法院提起诉讼。</p>
-      <p>本政策的解释权归 <span class="company-name">WhiteRabbitLab</span> 所有。</p>
+
+      <p>
+        本隐私政策受中华人民共和国法律管辖。
+        如发生争议，双方应友好协商解决；
+        协商不成的，任何一方均可向有管辖权的人民法院提起诉讼。
+      </p>
+
+      <p>
+        本政策的解释权归
+        <span class="company-name">WhiteRabbitLab</span>
+        所有。
+      </p>
+
     </section>
 
-    <!-- ===================== 繁體中文 ===================== -->
+    <!-- ========================================
+         繁體中文
+    ========================================= -->
+
     <section class="lang-content" id="zh-tw" lang="zh-TW">
+
       <h1>PillTime 隱私政策</h1>
-      <p class="update">最後更新時間：2026年10月28日</p>
+
+      <p class="update">
+        最後更新時間：2026年10月28日
+      </p>
 
       <div class="highlight-box">
-        <p><strong>重要提示：</strong>我們非常重視您的隱私。PillTime 是一款本地應用，所有資料均儲存在您的裝置本地，我們不會將您的個人資訊上傳到任何伺服器。</p>
+        <p>
+          <strong>重要提示：</strong>
+          我們非常重視您的隱私。
+          PillTime 是一款在裝置本機運作的應用程式，
+          所有資料均儲存在您的裝置上，
+          我們不會將您的個人資訊上傳至伺服器。
+        </p>
       </div>
 
       <h2>1. 我們收集的資訊</h2>
+
       <p>PillTime 收集的資訊包括：</p>
+
       <ul>
-        <li><strong>藥品資訊：</strong>您輸入的藥品名稱、劑量、用藥時間等</li>
-        <li><strong>用藥記錄與提醒設定</strong></li>
-        <li><strong>應用使用偏好：</strong>如長者模式、提醒次數等</li>
-        <li><strong>藥品照片（選填）：</strong>用於識別藥品名稱和記錄藥品外觀</li>
+        <li>
+          <strong>藥品資訊：</strong>
+          您輸入的藥品名稱、劑量、用藥時間等
+        </li>
+        <li>
+          <strong>用藥記錄與提醒設定</strong>
+        </li>
+        <li>
+          <strong>應用程式使用偏好設定：</strong>
+          如長者模式、提醒次數等
+        </li>
+        <li>
+          <strong>藥品照片（選填）：</strong>
+          用於辨識藥品名稱及記錄藥品外觀
+        </li>
       </ul>
-      <p>所有資料均儲存在您的裝置本地，我們不會將您的個人資訊上傳到任何伺服器。</p>
+
+      <p>
+        所有資料均儲存在您的裝置上，
+        我們不會將您的個人資訊上傳至伺服器。
+      </p>
 
       <h2>2. 訂閱資訊</h2>
+
       <ul>
         <li>訂閱功能透過 Apple App Store 處理</li>
         <li>我們不會收集、儲存或處理您的付款資訊</li>
-        <li>訂閱狀態和交易資訊儲存在您的裝置本地</li>
-        <li>訂閱資訊僅用於解鎖應用功能</li>
+        <li>訂閱狀態和交易資訊儲存在您的裝置上</li>
+        <li>訂閱資訊僅用於解鎖應用程式功能</li>
       </ul>
 
       <h2>3. 圖片資訊</h2>
+
       <ul>
-        <li>掃描或拍攝的藥品圖片僅用於識別藥品名稱</li>
-        <li>圖片儲存在應用沙盒中，不會儲存到系統相簿</li>
-        <li>圖片不會上傳到伺服器或與第三方分享</li>
+        <li>掃描或拍攝的藥品照片僅用於辨識藥品名稱</li>
+        <li>
+          圖片儲存在應用程式沙盒中，
+          不會儲存至系統相簿
+        </li>
+        <li>圖片不會上傳至伺服器或與第三方分享</li>
         <li>您可以隨時刪除藥品照片</li>
       </ul>
 
       <h2>4. 資料安全儲存</h2>
+
       <p>您的所有資料都安全地儲存在您的裝置上：</p>
+
       <ul>
-        <li>敏感資料使用 <strong>AES-GCM 加密演算法</strong>保護</li>
-        <li>加密金鑰儲存在 <strong>iOS Keychain</strong> 中，受裝置級安全保護</li>
-        <li>每次加密使用唯一的隨機數（Nonce），確保資料安全</li>
-        <li>資料包含版本號和校驗和，確保資料完整性</li>
+        <li>
+          使用 <strong>AES-GCM 加密演算法</strong>
+          保護敏感資料
+        </li>
+        <li>
+          加密金鑰儲存在 <strong>iOS Keychain</strong> 中，
+          並受到裝置層級的安全保護
+        </li>
+        <li>
+          每次加密使用唯一的隨機數（Nonce），
+          確保資料安全
+        </li>
+        <li>
+          資料包含版本編號及總和檢查碼，
+          確保資料完整性
+        </li>
       </ul>
 
       <h2>5. iCloud 備份</h2>
+
       <ul>
-        <li>所有使用者資料已設定為排除 iCloud 備份</li>
-        <li>您的用藥資料不會自動備份到 iCloud</li>
-        <li>這確保您的隱私資料不會被意外同步到其他裝置</li>
-        <li>如果您需要備份資料，請使用應用內的匯出功能</li>
+        <li>
+          PillTime 不提供用藥資料的 iCloud 同步功能
+        </li>
+        <li>
+          應用程式已針對儲存的用藥資料、設定、
+          照片及應用程式共享資料設定系統備份排除標記
+        </li>
+        <li>
+          備份與還原由 iOS 管理。
+          排除標記無法保證資料絕不會出現在備份中，
+          也不會刪除現有備份中的資料
+        </li>
+        <li>
+          如果您需要備份資料，
+          請使用應用程式內的匯出功能
+        </li>
       </ul>
-      <p><strong>我們不會存取、收集或傳輸您的任何個人健康資訊。</strong></p>
+
+      <p>
+        <strong>
+          我們不會存取、收集或傳輸您的任何個人健康資訊。
+        </strong>
+      </p>
 
       <h2>6. 資料使用目的</h2>
+
       <p>PillTime 使用您的資料僅用於：</p>
+
       <ul>
         <li>提供用藥提醒功能</li>
         <li>產生用藥記錄和統計</li>
-        <li>改善應用體驗</li>
+        <li>改善應用程式使用體驗</li>
       </ul>
 
       <h2>7. 資料分析</h2>
+
       <ul>
-        <li>我們記錄應用使用情況以改善使用者體驗</li>
-        <li>目前所有分析資料僅儲存在您的裝置本地</li>
-        <li>我們不會將分析資料上傳到伺服器</li>
-        <li>如果未來整合第三方分析服務，我們將更新本隱私政策並通知您</li>
+        <li>
+          我們記錄應用程式使用情況以改善使用者體驗
+        </li>
+        <li>
+          目前所有分析資料僅儲存在您的裝置上
+        </li>
+        <li>我們不會將分析資料上傳至伺服器</li>
+        <li>
+          如果未來整合第三方分析服務，
+          我們將更新此隱私政策並通知您
+        </li>
       </ul>
-      <p>我們不會將您的資料用於任何其他目的，也不會與第三方分享。</p>
+
+      <p>
+        我們不會將您的資料用於任何其他目的，
+        也不會與第三方分享。
+      </p>
 
       <h2>8. 安全措施</h2>
+
       <p>我們採取以下措施保護您的資料安全：</p>
+
       <ul>
-        <li>本地加密儲存（AES-GCM 演算法）</li>
+        <li>裝置本機加密儲存（AES-GCM 演算法）</li>
         <li>加密金鑰儲存在 iOS Keychain 中</li>
         <li>不進行網路傳輸</li>
         <li>不收集使用者身分資訊</li>
@@ -487,217 +891,825 @@
       </ul>
 
       <h2>9. 權限使用</h2>
+
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>權限</th><th>用途</th></tr>
+            <tr>
+              <th scope="col">權限</th>
+              <th scope="col">用途</th>
+            </tr>
           </thead>
+
           <tbody>
-            <tr><td><strong>通知權限</strong></td><td>用於傳送用藥提醒。通知內容僅包含您輸入的藥品資訊</td></tr>
-            <tr><td><strong>鬧鐘權限</strong></td><td>在 iOS 26 及更高版本中，用於在您設定的用藥時間播放系統鬧鐘。鬧鐘僅包含提醒您服藥所需的資訊，不會讀取您的其他鬧鐘</td></tr>
-            <tr><td><strong>相機權限</strong></td><td>用於掃描藥品標籤以識別藥品名稱及拍攝藥品照片。掃描和拍攝的圖片僅儲存在應用內，不會儲存到系統相簿</td></tr>
-            <tr><td><strong>相簿權限（讀取）</strong></td><td>用於從相簿選擇藥品照片。我們只讀取您主動選擇的照片，不會存取其他照片</td></tr>
+            <tr>
+              <td><strong>通知權限</strong></td>
+              <td>
+                用於傳送用藥提醒，
+                通知內容僅包含您輸入的藥品資訊。
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>鬧鐘權限</strong></td>
+              <td>
+                在 iOS 26 及以上版本中，
+                用於依照您設定的用藥時間響起系統鬧鐘。
+                鬧鐘僅包含提醒您服藥所需的資訊，
+                不會讀取其他鬧鐘。
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>相機權限</strong></td>
+              <td>
+                用於掃描藥品標籤以辨識藥品名稱，
+                以及拍攝藥品照片。
+                掃描和拍攝的圖片僅儲存在應用程式內，
+                不會儲存至系統相簿。
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>相簿權限（讀取）</strong></td>
+              <td>
+                用於從相簿選擇藥品照片。
+                我們只會讀取您主動選擇的照片，
+                不會存取其他照片。
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>
+
       <p>您的隱私和安全是我們的首要考量。</p>
 
-      <h2>10. 跨應用和跨網站追蹤</h2>
+      <h2>10. 跨應用程式和跨網站追蹤</h2>
+
       <ul>
-        <li>本應用不會進行跨應用或跨網站追蹤</li>
-        <li>我們不會使用 Apple 的 App Tracking Transparency (ATT) 框架請求追蹤權限</li>
-        <li>我們不會與第三方分享您的資料用於廣告追蹤目的</li>
-        <li>應用內不顯示廣告，也不會收集資料用於廣告投放</li>
+        <li>
+          本應用程式不會進行跨應用程式或跨網站追蹤
+        </li>
+        <li>
+          我們不會使用 Apple 的
+          App Tracking Transparency (ATT)
+          框架要求追蹤權限
+        </li>
+        <li>
+          我們不會與第三方分享您的資料用於廣告追蹤目的
+        </li>
+        <li>
+          應用程式內不顯示廣告，
+          也不會收集資料用於廣告投放
+        </li>
       </ul>
 
       <h2>11. 廣告服務</h2>
+
       <ul>
-        <li>本應用不包含任何廣告</li>
-        <li>我們不會使用任何第三方廣告服務（如 AdMob、Google Mobile Ads 等）</li>
-        <li>我們不會收集資料用於廣告投放或個人化廣告</li>
-        <li>應用內不會顯示推廣內容或第三方廣告</li>
+        <li>本應用程式不包含任何廣告</li>
+        <li>
+          我們不會使用任何第三方廣告服務
+          （如 AdMob、Google Mobile Ads 等）
+        </li>
+        <li>
+          我們不會收集資料用於廣告投放或個人化廣告
+        </li>
+        <li>
+          應用程式內不會顯示推廣內容或第三方廣告
+        </li>
       </ul>
 
       <h2>12. 第三方服務</h2>
+
       <h3>Apple StoreKit</h3>
+
       <ul>
-        <li>我們使用 Apple StoreKit 處理應用內購買和訂閱</li>
+        <li>
+          我們使用 Apple StoreKit 處理應用程式內購買和訂閱
+        </li>
         <li>訂閱相關的交易資訊由 Apple 處理</li>
         <li>我們不會存取您的 Apple ID 或付款資訊</li>
-        <li>有關 Apple 如何處理您的資料，請參閱 <a href="https://www.apple.com/privacy/" target="_blank" rel="noopener">Apple 隱私政策</a></li>
+        <li>
+          有關 Apple 如何處理您的資料，請參閱
+          <a
+            href="https://www.apple.com/privacy/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Apple 隱私政策</a>
+        </li>
       </ul>
+
       <h3>其他第三方服務</h3>
+
       <ul>
         <li>目前未使用其他第三方服務</li>
-        <li>如果未來整合第三方服務，我們將更新本隱私政策並通知您</li>
+        <li>
+          如果未來整合第三方服務，
+          我們將更新此隱私政策並通知您
+        </li>
       </ul>
 
       <h2>13. 您的權利</h2>
+
       <p>您對自己的資料擁有完全控制權：</p>
+
       <ul>
-        <li>可以在應用內逐筆刪除藥品及其相關記錄，或解除安裝應用程式以清除本地儲存的資料</li>
+        <li>
+          可以在應用程式內逐項刪除藥品及相關用藥記錄，
+          也可以刪除應用程式以清除本機儲存的資料
+        </li>
         <li>可以匯出您的用藥記錄（JSON 格式）</li>
-        <li>可以隨時停止使用應用</li>
-        <li>可以在系統設定中管理通知和鬧鐘權限</li>
+        <li>可以隨時停止使用應用程式</li>
+        <li>
+          可以在系統設定中管理通知權限和鬧鐘權限
+        </li>
         <li>可以取消訂閱（透過 App Store 設定）</li>
       </ul>
 
       <h2>14. 資料刪除</h2>
+
       <ul>
-        <li>刪除應用程式將清除所有本地儲存的資料，包括：藥品資訊、用藥記錄、提醒設定、應用偏好設定</li>
+        <li>
+          刪除應用程式將清除所有本機儲存的資料，包括：
+          <ul>
+            <li>藥品資訊</li>
+            <li>用藥記錄</li>
+            <li>提醒設定</li>
+            <li>應用程式偏好設定</li>
+          </ul>
+        </li>
         <li>刪除的資料無法復原，請謹慎操作</li>
-        <li>訂閱資訊由 Apple 管理，刪除應用程式不會影響您的訂閱狀態</li>
+        <li>
+          訂閱資訊由 Apple 管理，
+          刪除應用程式不會影響您的訂閱狀態
+        </li>
       </ul>
 
       <h2>15. 聯絡我們</h2>
-      <p>如果您對隱私政策有任何疑問，請透過以下方式聯絡我們：</p>
+
+      <p>
+        如果您對隱私政策有任何疑問，
+        請透過以下方式聯絡我們：
+      </p>
+
       <ul>
-        <li>應用內回饋功能</li>
-        <li>電子郵件：<a href="mailto:chenyisy@gmail.com">chenyisy@gmail.com</a></li>
+        <li>應用程式內意見回饋功能</li>
+        <li>
+          電子郵件：
+          <a href="mailto:chenyisy@gmail.com">
+            chenyisy@gmail.com
+          </a>
+        </li>
       </ul>
+
       <p>我們會及時回覆您的諮詢。</p>
 
       <h2>16. 法律管轄</h2>
-      <p>本隱私政策受中華人民共和國法律管轄。如發生爭議，雙方應友好協商解決；協商不成的，任何一方均可向有管轄權的人民法院提起訴訟。</p>
-      <p>本政策的解釋權歸 <span class="company-name">WhiteRabbitLab</span> 所有。</p>
+
+      <p>
+        本隱私政策受中華人民共和國法律管轄。
+        如發生爭議，雙方應友好協商解決；
+        協商不成的，任何一方均可向有管轄權的人民法院提起訴訟。
+      </p>
+
+      <p>
+        本政策的解釋權歸
+        <span class="company-name">WhiteRabbitLab</span>
+        所有。
+      </p>
+
     </section>
 
-    <!-- ===================== English ===================== -->
+    <!-- ========================================
+         English
+    ========================================= -->
+
     <section class="lang-content" id="en" lang="en">
+
       <h1>PillTime Privacy Policy</h1>
-      <p class="update">Last Updated: October 28, 2026</p>
+
+      <p class="update">
+        Last Updated: October 28, 2026
+      </p>
 
       <div class="highlight-box">
-        <p><strong>Important Notice:</strong> We take your privacy very seriously. PillTime is a local application. All data is stored locally on your device, and we do not upload your personal information to any server.</p>
+        <p>
+          <strong>Important Notice:</strong>
+          We take your privacy seriously.
+          PillTime is an on-device application.
+          All data is stored locally on your device,
+          and we do not upload your personal information
+          to any server.
+        </p>
       </div>
 
       <h2>1. Information We Collect</h2>
+
       <p>PillTime collects the following information:</p>
+
       <ul>
-        <li><strong>Medication information you enter:</strong> medication name, dose, medication time, etc.</li>
-        <li><strong>Medication records and reminder settings</strong></li>
-        <li><strong>Application usage preferences:</strong> such as Elder Mode, reminder count, etc.</li>
-        <li><strong>Medication photos (optional):</strong> used to identify medication names and record medication appearance</li>
+        <li>
+          <strong>Medication information you enter:</strong>
+          Medication names, dosages, medication schedules,
+          and related information
+        </li>
+        <li>
+          <strong>Medication records and reminder settings</strong>
+        </li>
+        <li>
+          <strong>App preferences:</strong>
+          Such as Senior Mode and the number of reminders
+        </li>
+        <li>
+          <strong>Medication photos (optional):</strong>
+          Used to identify medication names and record
+          the appearance of medications
+        </li>
       </ul>
-      <p>All data is stored locally on your device, and we do not upload your personal information to any server.</p>
+
+      <p>
+        All data is stored locally on your device,
+        and we do not upload your personal information
+        to any server.
+      </p>
 
       <h2>2. Subscription Information</h2>
+
       <ul>
-        <li>Subscription features are processed through Apple App Store</li>
-        <li>We do not collect, store, or process your payment information</li>
-        <li>Subscription status and transaction information are stored locally on your device</li>
-        <li>Subscription information is only used to unlock application features</li>
+        <li>
+          Subscriptions are processed through the Apple App Store.
+        </li>
+        <li>
+          We do not collect, store, or process your payment information.
+        </li>
+        <li>
+          Subscription status and transaction information
+          are stored locally on your device.
+        </li>
+        <li>
+          Subscription information is used solely to unlock app features.
+        </li>
       </ul>
 
       <h2>3. Image Information</h2>
+
       <ul>
-        <li>Scanned or photographed medication images are only used to identify medication names</li>
-        <li>Images are stored in the application sandbox and are not saved to the system photo album</li>
-        <li>Images are not uploaded to servers or shared with third parties</li>
-        <li>You can delete medication photos at any time</li>
+        <li>
+          Scanned or captured medication photos are used
+          solely to identify medication names.
+        </li>
+        <li>
+          Images are stored within the app's sandbox
+          and are not saved to your system photo library.
+        </li>
+        <li>
+          Images are not uploaded to servers
+          or shared with third parties.
+        </li>
+        <li>
+          You can delete medication photos at any time.
+        </li>
       </ul>
 
-      <h2>4. Data Security Storage</h2>
+      <h2>4. Secure Data Storage</h2>
+
       <p>All your data is securely stored on your device:</p>
+
       <ul>
-        <li>Sensitive data is protected using the <strong>AES-GCM encryption algorithm</strong></li>
-        <li>Encryption keys are stored in <strong>iOS Keychain</strong> with device-level security protection</li>
-        <li>Each encryption uses a unique random number (Nonce) to ensure data security</li>
-        <li>Data includes version numbers and checksums to ensure data integrity</li>
+        <li>
+          Sensitive data is protected using
+          <strong>AES-GCM encryption</strong>.
+        </li>
+        <li>
+          Encryption keys are stored in the
+          <strong>iOS Keychain</strong>
+          and protected by device-level security.
+        </li>
+        <li>
+          Each encryption operation uses a unique random nonce
+          to help ensure data security.
+        </li>
+        <li>
+          Data includes version numbers and checksums
+          to ensure data integrity.
+        </li>
       </ul>
 
       <h2>5. iCloud Backup</h2>
-      <ul>
-        <li>All user data has been configured to exclude iCloud backup</li>
-        <li>Your medication data will not be automatically backed up to iCloud</li>
-        <li>This ensures your private data will not be accidentally synced to other devices</li>
-        <li>If you need to backup data, please use the export function within the application</li>
-      </ul>
-      <p><strong>We do not access, collect, or transmit any of your personal health information.</strong></p>
 
-      <h2>6. Data Usage Purposes</h2>
-      <p>PillTime uses your data only for:</p>
       <ul>
-        <li>Providing medication reminder features</li>
-        <li>Generating medication records and statistics</li>
-        <li>Improving application experience</li>
+        <li>
+          PillTime does not provide iCloud synchronization
+          for medication data.
+        </li>
+        <li>
+          The app sets system backup exclusion flags
+          for stored medication data, settings, photos,
+          and shared app data.
+        </li>
+        <li>
+          Backup and restoration are managed by iOS.
+          These exclusion flags do not guarantee that data
+          will never be included in a backup,
+          nor do they remove data from existing backups.
+        </li>
+        <li>
+          If you need to back up your data,
+          please use the export feature within the app.
+        </li>
       </ul>
 
-      <h2>7. Data Analysis</h2>
+      <p>
+        <strong>
+          We do not access, collect, or transmit
+          any of your personal health information.
+        </strong>
+      </p>
+
+      <h2>6. How We Use Your Data</h2>
+
+      <p>PillTime uses your data solely to:</p>
+
       <ul>
-        <li>We record application usage to improve user experience</li>
-        <li>Currently, all analysis data is stored only locally on your device</li>
-        <li>We do not upload analysis data to servers</li>
-        <li>If we integrate third-party analysis services in the future, we will update this privacy policy and notify you</li>
+        <li>Provide medication reminder features.</li>
+        <li>Generate medication records and statistics.</li>
+        <li>Improve the app experience.</li>
       </ul>
-      <p>We will not use your data for any other purpose, nor will we share it with third parties.</p>
+
+      <h2>7. Analytics</h2>
+
+      <ul>
+        <li>
+          We record app usage to improve the user experience.
+        </li>
+        <li>
+          All analytics data is currently stored
+          only on your device.
+        </li>
+        <li>
+          We do not upload analytics data to servers.
+        </li>
+        <li>
+          If we integrate third-party analytics services
+          in the future, we will update this Privacy Policy
+          and notify you.
+        </li>
+      </ul>
+
+      <p>
+        We do not use your data for any other purpose
+        or share it with third parties.
+      </p>
 
       <h2>8. Security Measures</h2>
-      <p>We take the following measures to protect your data security:</p>
+
+      <p>We take the following measures to protect your data:</p>
+
       <ul>
-        <li>Local encrypted storage (AES-GCM algorithm)</li>
-        <li>Encryption keys stored in iOS Keychain</li>
-        <li>No network transmission</li>
-        <li>No collection of user identity information</li>
-        <li>Sensitive data excluded from iCloud backup</li>
+        <li>Local encrypted storage using AES-GCM.</li>
+        <li>Encryption keys stored in the iOS Keychain.</li>
+        <li>No network transmission.</li>
+        <li>No collection of personally identifying information.</li>
+        <li>Sensitive data excluded from iCloud backup.</li>
       </ul>
 
-      <h2>9. Permission Usage</h2>
+      <h2>9. App Permissions</h2>
+
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Permission</th><th>Purpose</th></tr>
+            <tr>
+              <th scope="col">Permission</th>
+              <th scope="col">Purpose</th>
+            </tr>
           </thead>
+
           <tbody>
-            <tr><td><strong>Notification</strong></td><td>Used to send medication reminders. Notification content only includes the medication information you enter</td></tr>
-            <tr><td><strong>Alarm</strong></td><td>On iOS 26 and later, used to sound a system alarm at the medication times you set. The alarm contains only the information needed to remind you to take your medication and does not read your other alarms</td></tr>
-            <tr><td><strong>Camera</strong></td><td>Used to scan medication labels to identify medication names and take medication photos. Scanned and photographed images are only stored within the application and are not saved to the system photo album</td></tr>
-            <tr><td><strong>Photo Library (Read)</strong></td><td>Used to select medication photos from the photo library. We only read photos you actively select and do not access other photos</td></tr>
+            <tr>
+              <td><strong>Notifications</strong></td>
+              <td>
+                Used to deliver medication reminders.
+                Notification content contains only
+                the medication information you enter.
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>Alarms</strong></td>
+              <td>
+                On iOS 26 and later, this permission
+                allows the app to sound system alarms
+                at your scheduled medication times.
+                Alarms contain only the information
+                necessary to remind you to take your medication.
+                The app does not read your other alarms.
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>Camera</strong></td>
+              <td>
+                Used to scan medication labels,
+                identify medication names,
+                and capture medication photos.
+                Scanned and captured images are stored
+                only within the app and are not saved
+                to your system photo library.
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>Photo Library (Read Access)</strong></td>
+              <td>
+                Used to select medication photos
+                from your photo library.
+                We only access photos you explicitly select
+                and do not access other photos.
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>
+
       <p>Your privacy and security are our top priorities.</p>
 
       <h2>10. Cross-App and Cross-Website Tracking</h2>
+
       <ul>
-        <li>This application does not perform cross-app or cross-website tracking</li>
-        <li>We do not use Apple's App Tracking Transparency (ATT) framework to request tracking permissions</li>
-        <li>We do not share your data with third parties for advertising tracking purposes</li>
-        <li>The application does not display ads and does not collect data for advertising purposes</li>
+        <li>
+          The app does not track you across apps or websites.
+        </li>
+        <li>
+          We do not use Apple's App Tracking Transparency
+          (ATT) framework to request tracking permission.
+        </li>
+        <li>
+          We do not share your data with third parties
+          for advertising or tracking purposes.
+        </li>
+        <li>
+          The app does not display advertisements
+          or collect data for advertising purposes.
+        </li>
       </ul>
 
       <h2>11. Advertising Services</h2>
+
       <ul>
-        <li>This application does not contain any advertisements</li>
-        <li>We do not use any third-party advertising services (such as AdMob, Google Mobile Ads, etc.)</li>
-        <li>We do not collect data for advertising delivery or personalized advertising</li>
-        <li>The application does not display promotional content or third-party advertisements</li>
+        <li>The app does not contain any advertisements.</li>
+        <li>
+          We do not use third-party advertising services,
+          such as AdMob or Google Mobile Ads.
+        </li>
+        <li>
+          We do not collect data for advertising delivery
+          or personalized advertising.
+        </li>
+        <li>
+          The app does not display promotional content
+          or third-party advertisements.
+        </li>
       </ul>
 
       <h2>12. Third-Party Services</h2>
+
       <h3>Apple StoreKit</h3>
+
       <ul>
-        <li>We use Apple StoreKit to process in-app purchases and subscriptions</li>
-        <li>Subscription-related transaction information is processed by Apple</li>
-        <li>We do not access your Apple ID or payment information</li>
-        <li>For information on how Apple handles your data, please refer to <a href="https://www.apple.com/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a></li>
+        <li>
+          We use Apple StoreKit to process in-app purchases
+          and subscriptions.
+        </li>
+        <li>
+          Subscription-related transaction information
+          is processed by Apple.
+        </li>
+        <li>
+          We do not access your Apple ID or payment information.
+        </li>
+        <li>
+          For information about how Apple handles your data,
+          please refer to
+          <a
+            href="https://www.apple.com/privacy/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Apple's Privacy Policy</a>.
+        </li>
       </ul>
+
       <h3>Other Third-Party Services</h3>
+
       <ul>
-        <li>Currently, no other third-party services are used</li>
-        <li>If we integrate third-party services in the future, we will update this privacy policy and notify you</li>
+        <li>
+          We do not currently use any other third-party services.
+        </li>
+        <li>
+          If we integrate third-party services in the future,
+          we will update this Privacy Policy and notify you.
+        </li>
       </ul>
 
       <h2>13. Your Rights</h2>
+
       <p>You have complete control over your data:</p>
+
       <ul>
-        <li>You can delete medications and their related records individually in the app, or uninstall the app to remove locally stored data</li>
-        <li>You can export your medication records (JSON format)</li>
-        <li>You can stop using the application at any time</li>
-        <li>You can manage notification and alarm permissions in system settings</li>
-        <li>You can cancel subscriptions (through App Store settings)</li>
+        <li>
+          You can individually delete medications
+          and their associated medication records within the app,
+          or uninstall the app to remove locally stored data.
+        </li>
+        <li>
+          You can export your medication records in JSON format.
+        </li>
+        <li>
+          You can stop using the app at any time.
+        </li>
+        <li>
+          You can manage notification and alarm permissions
+          in your device's system settings.
+        </li>
+        <li>
+          You can cancel your subscription through
+          your App Store settings.
+        </li>
       </ul>
 
       <h2>14. Data Deletion</h2>
+
       <ul>
-        <
+        <li>
+          Deleting the app will remove all locally stored data,
+          including:
+          <ul>
+            <li>Medication information</li>
+            <li>Medication records</li>
+            <li>Reminder settings</li>
+            <li>App preferences</li>
+          </ul>
+        </li>
+        <li>
+          Deleted data cannot be recovered.
+          Please proceed with caution.
+        </li>
+        <li>
+          Subscription information is managed by Apple.
+          Deleting the app does not affect your subscription status.
+        </li>
+      </ul>
+
+      <h2>15. Contact Us</h2>
+
+      <p>
+        If you have any questions about this Privacy Policy,
+        please contact us through:
+      </p>
+
+      <ul>
+        <li>The in-app feedback feature</li>
+        <li>
+          Email:
+          <a href="mailto:chenyisy@gmail.com">
+            chenyisy@gmail.com
+          </a>
+        </li>
+      </ul>
+
+      <p>We will respond to your inquiries promptly.</p>
+
+      <h2>16. Governing Law</h2>
+
+      <p>
+        This Privacy Policy is governed by the laws
+        of the People's Republic of China.
+        In the event of a dispute, both parties shall seek
+        to resolve it through amicable negotiations.
+        If negotiations fail, either party may bring legal
+        proceedings before a people's court
+        with competent jurisdiction.
+      </p>
+
+      <p>
+        The right to interpret this Privacy Policy belongs to
+        <span class="company-name">WhiteRabbitLab</span>.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================
+       Language switching
+  ========================================= -->
+
+  <script>
+    const languageConfig = {
+      "zh": {
+        htmlLang: "zh-CN",
+        title: "隐私政策 | PillTime",
+        description:
+          "PillTime 隐私政策 - 了解我们如何保护您的用药数据安全。",
+        label: "🌐 选择语言 / Language",
+        ariaLabel: "选择语言"
+      },
+
+      "zh-tw": {
+        htmlLang: "zh-TW",
+        title: "隱私政策 | PillTime",
+        description:
+          "PillTime 隱私政策 - 瞭解我們如何保護您的用藥資料安全。",
+        label: "🌐 選擇語言 / Language",
+        ariaLabel: "選擇語言"
+      },
+
+      "en": {
+        htmlLang: "en",
+        title: "Privacy Policy | PillTime",
+        description:
+          "PillTime Privacy Policy - Learn how we protect your medication data and privacy.",
+        label: "🌐 Language",
+        ariaLabel: "Select language"
+      }
+    };
+
+    function normalizeLanguage(language) {
+      if (!language) {
+        return null;
+      }
+
+      const value = String(language)
+        .trim()
+        .toLowerCase()
+        .replace(/_/g, "-");
+
+      if (
+        value === "zh-tw" ||
+        value === "zh-hk" ||
+        value === "zh-mo" ||
+        value.startsWith("zh-hant")
+      ) {
+        return "zh-tw";
+      }
+
+      if (value === "zh" || value.startsWith("zh-")) {
+        return "zh";
+      }
+
+      if (value === "en" || value.startsWith("en-")) {
+        return "en";
+      }
+
+      return null;
+    }
+
+    function switchLang(
+      language,
+      savePreference = true,
+      scrollToTop = true
+    ) {
+      const selectedLanguage =
+        normalizeLanguage(language) || "en";
+
+      const config = languageConfig[selectedLanguage];
+
+      // Switch visible language section.
+      document.querySelectorAll(".lang-content")
+        .forEach(function (section) {
+          section.classList.toggle(
+            "active",
+            section.id === selectedLanguage
+          );
+        });
+
+      // Synchronize language selector.
+      const selector = document.getElementById("lang-select");
+
+      selector.value = selectedLanguage;
+
+      selector.setAttribute(
+        "aria-label",
+        config.ariaLabel
+      );
+
+      // Update language label.
+      document.getElementById("lang-label")
+        .textContent = config.label;
+
+      // Update document language and metadata.
+      document.documentElement.lang = config.htmlLang;
+      document.title = config.title;
+
+      const description = document.querySelector(
+        'meta[name="description"]'
+      );
+
+      if (description) {
+        description.setAttribute(
+          "content",
+          config.description
+        );
+      }
+
+      // Remember language preference on this device.
+      if (savePreference) {
+        try {
+          localStorage.setItem(
+            "pilltime_privacy_language",
+            selectedLanguage
+          );
+        } catch (error) {
+          // Language switching remains available
+          // if localStorage is disabled.
+        }
+
+        // Keep the URL language parameter synchronized.
+        try {
+          const url = new URL(window.location.href);
+
+          url.searchParams.set(
+            "lang",
+            selectedLanguage
+          );
+
+          window.history.replaceState(
+            null,
+            "",
+            url.toString()
+          );
+        } catch (error) {
+          // URL updates are optional.
+        }
+      }
+
+      if (scrollToTop) {
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: "instant"
+        });
+      }
+    }
+
+    function getInitialLanguage() {
+      // Priority 1: Explicit URL language parameter.
+      try {
+        const params = new URLSearchParams(
+          window.location.search
+        );
+
+        const urlLanguage = normalizeLanguage(
+          params.get("lang")
+        );
+
+        if (urlLanguage) {
+          return urlLanguage;
+        }
+      } catch (error) {
+        // Continue to the next language source.
+      }
+
+      // Priority 2: Previously selected language.
+      try {
+        const savedLanguage = normalizeLanguage(
+          localStorage.getItem(
+            "pilltime_privacy_language"
+          )
+        );
+
+        if (savedLanguage) {
+          return savedLanguage;
+        }
+      } catch (error) {
+        // Continue if localStorage is unavailable.
+      }
+
+      // Priority 3: Browser or device language.
+      const browserLanguage = normalizeLanguage(
+        navigator.language ||
+        navigator.userLanguage
+      );
+
+      if (browserLanguage) {
+        return browserLanguage;
+      }
+
+      // Priority 4: English fallback.
+      return "en";
+    }
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+        switchLang(
+          getInitialLanguage(),
+          false,
+          false
+        );
+      }
+    );
+  </script>
+
+</body>
+</html>
