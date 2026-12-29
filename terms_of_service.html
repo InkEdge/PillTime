@@ -2,10 +2,11 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="PillTime 服务条款 - 了解 PillTime 应用的使用条款、订阅规则、免责声明与联系方式。" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="PillTime 服务条款 - 了解应用使用条款、订阅规则、用药安全提示及联系方式。" />
   <meta name="theme-color" content="#3c71c1" />
-  <title>服务条款 - Terms of Service | PillTime</title>
+  <title>服务条款 | PillTime</title>
+
   <style>
     :root {
       --brand: #3c71c1;
@@ -21,7 +22,9 @@
       --radius: 14px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     html {
       -webkit-text-size-adjust: 100%;
@@ -29,17 +32,20 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", "Helvetica Neue", Helvetica, Arial,
+        "PingFang SC", "Hiragino Sans GB",
+        "Microsoft YaHei", sans-serif;
       background-color: var(--bg);
       margin: 0;
       padding: 0;
       line-height: 1.75;
       color: var(--text);
-      word-wrap: break-word;
       overflow-wrap: break-word;
     }
 
-    /* language selector */
+    /* Language selector */
+
     .lang-selector {
       position: sticky;
       top: 0;
@@ -49,9 +55,10 @@
       justify-content: center;
       gap: 10px;
       padding: 12px 16px;
-      background: rgba(255,255,255,0.92);
+      padding-top: max(12px, env(safe-area-inset-top));
+      background: rgba(255, 255, 255, 0.92);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(60,113,193,0.07);
+      box-shadow: 0 2px 10px rgba(60, 113, 193, 0.07);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
@@ -70,7 +77,7 @@
       border: 1px solid #cfd7e6;
       background-color: #fff;
       font-weight: 500;
-      color: #1f2937;
+      color: var(--text);
       transition: border-color .2s, box-shadow .2s;
       -webkit-appearance: none;
       appearance: none;
@@ -84,20 +91,22 @@
     .lang-selector select:focus-visible {
       outline: none;
       border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(60,113,193,0.16);
+      box-shadow: 0 0 0 3px rgba(60, 113, 193, 0.16);
     }
 
-    /* container */
+    /* Main container */
+
     .container {
       max-width: 860px;
       margin: 26px auto 48px;
       padding: 34px 28px;
       background-color: var(--card);
-      box-shadow: 0 8px 30px rgba(60,113,193,0.08);
+      box-shadow: 0 8px 30px rgba(60, 113, 193, 0.08);
       border-radius: 20px;
     }
 
-    /* hero */
+    /* Header */
+
     .hero {
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
@@ -113,16 +122,16 @@
       letter-spacing: .2px;
     }
 
-    .subtitle {
-      margin: 0 0 8px;
-      color: #374151;
-      font-size: 16px;
-    }
-
     .update {
       color: var(--muted);
-      margin: 0;
+      margin: 0 0 16px;
       font-size: 14px;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #374151;
+      font-size: 16px;
     }
 
     h2 {
@@ -131,34 +140,41 @@
       font-size: 20px;
       color: var(--brand);
       line-height: 1.4;
-      padding-top: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
     }
 
     h3 {
-      margin-top: 18px;
+      margin-top: 20px;
       margin-bottom: 8px;
       font-size: 17px;
       color: #374151;
       line-height: 1.4;
     }
 
-    p, li {
+    p {
       font-size: 16px;
       color: #333;
       margin-bottom: 12px;
     }
 
-    ul, ol {
-      padding-left: 22px;
-      margin-top: 6px;
+    strong {
+      color: var(--brand-dark);
     }
 
-    li { margin-bottom: 8px; }
-    strong { color: var(--brand-dark); }
-    a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; word-break: break-word; }
-    a:hover { color: var(--brand-dark); }
+    a {
+      color: var(--brand);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      overflow-wrap: anywhere;
+    }
 
-    /* notices */
+    a:hover {
+      color: var(--brand-dark);
+    }
+
+    /* Medical safety notice */
+
     .notice {
       background: var(--warning-bg);
       border: 1px solid var(--warning-border);
@@ -167,453 +183,1158 @@
       margin: 18px 0;
     }
 
-    .notice ul { margin-top: 0; }
-    .notice p:last-child,
-    .notice ul:last-child { margin-bottom: 0; }
-
-    /* tables */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      margin: 12px 0 18px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
+    .notice p:first-child {
+      margin-top: 0;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: #fafbfc;
-      min-width: 480px;
+    .notice p:last-child {
+      margin-bottom: 0;
     }
 
-    th, td {
-      border: 1px solid var(--border);
-      padding: 10px 13px;
-      text-align: left;
-      vertical-align: top;
-      font-size: 15px;
+    /* Language sections */
+
+    .lang-content {
+      display: none;
     }
 
-    th {
-      background-color: var(--soft);
-      color: var(--brand);
-      font-weight: 650;
+    .lang-content.active {
+      display: block;
+      animation: fadeIn .25s ease;
     }
-
-    .footer-note {
-      margin-top: 30px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .footer-note p { font-size: 14px; margin-bottom: 10px; }
-
-    /* language sections */
-    .lang-content { display: none; }
-    .lang-content.active { display: block; animation: fadeIn .25s ease; }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    /* responsive */
+    /* Responsive layout */
+
+    @media (max-width: 900px) {
+      .container {
+        margin-left: 16px;
+        margin-right: 16px;
+      }
+    }
+
     @media (max-width: 560px) {
       .lang-selector {
         flex-direction: column;
         gap: 6px;
         padding: 10px 14px;
+        padding-top: max(10px, env(safe-area-inset-top));
       }
-      .lang-selector label { font-size: 14px; }
-      .lang-selector select { width: 100%; max-width: 320px; }
+
+      .lang-selector label {
+        font-size: 14px;
+      }
+
+      .lang-selector select {
+        width: 100%;
+        max-width: 320px;
+      }
 
       .container {
         margin: 0 auto;
         border-radius: 0;
         padding: 22px 18px;
+        padding-bottom: max(22px, env(safe-area-inset-bottom));
         box-shadow: none;
       }
 
-      h1 { font-size: 24px; }
-      h2 { font-size: 19px; }
-      h3 { font-size: 17px; }
-      p, li, th, td { font-size: 15px; }
+      h1 {
+        font-size: 24px;
+      }
 
-      .hero { padding-bottom: 16px; }
+      h2 {
+        font-size: 19px;
+      }
+
+      h3 {
+        font-size: 17px;
+      }
+
+      p,
+      .subtitle {
+        font-size: 15px;
+      }
+
+      .hero {
+        padding-bottom: 16px;
+      }
+
+      .notice {
+        padding: 14px;
+      }
     }
 
+    /* Accessibility */
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .lang-content.active {
+        animation: none;
+      }
+    }
+
+    /* Print */
+
     @media print {
-      .lang-selector { display: none; }
-      body { background-color: #fff; }
-      .container { box-shadow: none; margin: 0; padding: 20px; max-width: none; border-radius: 0; }
-      a { color: #000; }
-      .lang-content { display: none !important; }
-      .lang-content.active { display: block !important; }
+      .lang-selector {
+        display: none;
+      }
+
+      body {
+        background-color: #fff;
+      }
+
+      .container {
+        box-shadow: none;
+        margin: 0;
+        padding: 20px;
+        max-width: none;
+        border-radius: 0;
+      }
+
+      a {
+        color: #000;
+      }
+
+      .lang-content {
+        display: none !important;
+      }
+
+      .lang-content.active {
+        display: block !important;
+        animation: none;
+      }
+
+      h2,
+      h3 {
+        break-after: avoid;
+      }
+
+      .notice {
+        break-inside: avoid;
+      }
     }
   </style>
 </head>
+
 <body>
+
+  <!-- Language selector -->
+
   <div class="lang-selector">
-    <label for="lang-select">🌐 选择语言 / Language</label>
-    <select id="lang-select" onchange="switchLang(this.value)" aria-label="Select language">
+    <label for="lang-select" id="lang-label">
+      🌐 选择语言 / Language
+    </label>
+
+    <select
+      id="lang-select"
+      onchange="switchLang(this.value)"
+      aria-label="Select language"
+    >
       <option value="zh">简体中文</option>
       <option value="zh-tw">繁體中文</option>
       <option value="en">English</option>
     </select>
   </div>
 
-  <div class="container">
-    <!-- ===================== 简体中文 ===================== -->
-    <section class="lang-content" id="zh" lang="zh-CN">
+  <main class="container">
+
+    <!-- ========================================
+         简体中文
+    ========================================= -->
+
+    <section class="lang-content active" id="zh" lang="zh-CN">
+
       <div class="hero">
-        <h1>服务条款</h1>
-        <p class="subtitle">欢迎使用 PillTime 应用。使用本应用即表示您同意遵守以下条款和条件。</p>
-        <p class="update">最后更新时间：2026年10月28日</p>
+
+        <h1>PillTime 服务条款</h1>
+
+        <p class="update">
+          修订日期：2026 年 12 月 29 日
+        </p>
+
+        <p class="subtitle">
+          欢迎使用 WhiteRabbitLab 提供的 PillTime。
+          请在使用应用或确认订阅前阅读本条款及
+          <a href="privacy_policy.html?lang=zh">隐私政策</a>。
+          使用本应用即表示您同意本条款。
+        </p>
+
       </div>
 
       <h2>1. 服务说明</h2>
-      <p>本应用为用药管理工具，提供以下功能：</p>
-      <ul>
-        <li><strong>用药提醒：</strong>设置定时提醒，支持每日、间隔、多时段等多种频率模式。</li>
-        <li><strong>用药记录：</strong>记录每次服药情况，包括完成、漏服、推迟等状态。</li>
-        <li><strong>药品扫描：</strong>使用相机扫描药品包装，智能识别药品名称，支持简体中文、繁体中文、英文。</li>
-        <li><strong>药品管理：</strong>添加、编辑、删除药品信息，支持自定义剂量、单位、备注。</li>
-        <li><strong>完成率统计：</strong>查看今日、本周、本月的服药完成率，并以直观的环形进度图展示。</li>
-        <li><strong>主屏幕小组件：</strong>在主屏幕快速查看今日用药提醒，一键完成用药记录。</li>
-        <li><strong>数据导出：</strong>导出用药记录数据，格式为 JSON，便于备份和数据分析。该功能属于订阅功能。</li>
-      </ul>
+
+      <p>
+        PillTime 可免费下载。
+        您可以浏览首页和设置，
+        查看设备上已有的药品及历史记录，
+        并登记已有药品的服药情况。
+      </p>
+
+      <p>
+        从第一种药品开始，
+        添加药品、创建新的用药计划和使用桌面小组件
+        都需要有效的 PillTime Pro 权益。
+        关闭订阅页面不会开启试用，
+        也不会创建用药计划。
+      </p>
+
+      <p>
+        您可以为不同药品设置剂量、服药时间和频率，
+        记录服药情况并查看进度。
+        扫描药盒时，请在添加前核对识别结果。
+        提醒需要相应的系统权限，
+        闹钟提醒还需要设备和系统支持。
+      </p>
+
+      <p>
+        您可按药品选择普通提醒或加强提醒。
+        普通提醒使用系统通知。
+        加强提醒在 iOS 26 及以上版本、
+        设备支持且已获授权时优先使用系统闹钟。
+        闹钟不可用且已允许通知时，
+        应用可改用加强通知。
+        停止闹钟不会自动登记为已服药。
+      </p>
+
+      <p>
+        有记录后，您可在药品详情中按周、月、年
+        或全部查看趋势与明细。
+        计划用药的完成率按已服用次数除以已服用、
+        漏服和主动跳过次数之和计算。
+        待确认次数单列。
+        按需服用另行统计。
+        统计仅反映保存的任务与记录，
+        无法核实实际服药行为。
+      </p>
 
       <h2>2. 订阅服务</h2>
-      <p>应用提供高级功能订阅服务：</p>
-      <ul>
-        <li><strong>订阅内容：</strong>包括无限制药品管理、数据导出等高级功能。</li>
-        <li><strong>订阅方式：</strong>订阅服务通过 App Store 进行，遵循 Apple 的订阅条款和隐私政策。</li>
-        <li><strong>订阅管理：</strong>您可以在 Apple 账户订阅设置中管理或取消订阅。</li>
-        <li><strong>免费试用期：</strong>部分订阅计划可能提供免费试用期，具体以 App Store 显示为准。</li>
-      </ul>
 
-      <h3>订阅选项</h3>
-      <p>具体订阅项目、价格、试用期和购买条件以 App Store 实际展示与购买页为准。</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>订阅或权益类型</th><th>说明</th><th>续订或有效期</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>周订阅</td><td>按周付费，获得高级功能权益。</td><td>自动续订，除非您在当前计费周期结束前至少 24 小时取消。</td></tr>
-            <tr><td>年订阅</td><td>按年付费，获得高级功能权益。</td><td>自动续订，除非您在订阅到期前至少 24 小时取消。</td></tr>
-            <tr><td>终身会员（旧版）</td><td>若您曾购买“终身会员”，该权益为当时的一次性购买权益。</td><td>持续有效；新用户是否提供该选项以应用内与 App Store 展示为准。</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <p>
+        PillTime Pro 提供按周和按年自动续订的订阅方案。
+        周订阅按周计费，年订阅按年计费。
+        Apple 通过您的 Apple 账户收款。
+        确认购买前，请查看 App Store 显示的价格、
+        计费周期和优惠条件。
+      </p>
 
-      <ul>
-        <li><strong>价格信息：</strong>订阅价格会在购买时明确显示，我们保留根据市场情况调整价格的权利。</li>
-        <li><strong>退款政策：</strong>订阅服务遵循 App Store 的退款政策。</li>
-      </ul>
+      <h3>免费试用</h3>
+
+      <p>
+        当 App Store 提供试用优惠时，
+        符合条件的用户可以在 App Store
+        确认订阅后开始免费试用。
+        试用期间享有完整的 Pro 权益。
+        试用资格和期限以购买页为准。
+        若未及时取消，试用结束后将按所选方案收费
+        并自动续订。
+        没有试用优惠时，确认购买即收费。
+      </p>
+
+      <h3>续订与取消</h3>
+
+      <p>
+        如不想续订，请在试用期或当前计费周期结束前
+        至少 24 小时，
+        前往 iPhone「设置」中的 Apple 账户，
+        选择「订阅」并取消。
+        删除应用不会取消订阅。
+        退款申请由 Apple 按其政策处理。
+      </p>
+
+      <h3>权益到期与恢复</h3>
+
+      <p>
+        关闭自动续订后，
+        权益有效期以 App Store 显示为准。
+        Pro 到期后，仍启用的用药计划
+        会按设备设置和权限继续提醒。
+        您仍可查看已有药品和历史记录、
+        登记服药情况、停用或删除药品。
+        新增药品、新建或恢复用药计划，
+        以及使用桌面小组件，
+        需要有效的 Pro 权益。
+      </p>
+
+      <p>
+        如已购买，请使用购买时的 Apple 账户
+        选择「恢复购买」。
+        恢复购买只恢复有效权益，
+        无法找回已删除的本地用药数据。
+        此前购买的有效终身会员权益继续保留，
+        无需续订。
+      </p>
 
       <h2>3. 使用规范</h2>
-      <p>用户使用本应用时应遵守以下规范：</p>
-      <ul>
-        <li><strong>合法使用：</strong>用户应合理使用应用，不得用于违法或不当目的。</li>
-        <li><strong>禁止行为：</strong>
-          <ul>
-            <li>不得利用应用进行任何违法活动。</li>
-            <li>不得干扰或破坏应用的正常运行。</li>
-            <li>不得恶意攻击或篡改应用数据。</li>
-            <li>不得将应用用于商业用途，除非获得明确授权。</li>
-          </ul>
-        </li>
-        <li><strong>数据真实性：</strong>用户应确保输入的药品信息真实准确。</li>
-        <li><strong>文明使用：</strong>用户在应用内应文明用语，不得发布不当内容。</li>
-      </ul>
-      <p>违反上述条款可能导致您的使用权限被终止。</p>
 
-      <h2>4. 服务可用性</h2>
-      <ul>
-        <li><strong>服务稳定性：</strong>我们努力保持服务稳定，但不保证 100% 的可用性。</li>
-        <li><strong>服务中断：</strong>由于技术维护、系统升级或不可抗力等原因，服务可能会暂时中断。</li>
-        <li><strong>数据备份：</strong>建议用户定期备份重要数据，我们对因服务中断导致的数据丢失不承担责任。</li>
-        <li><strong>兼容性：</strong>我们努力确保应用与最新版本的 iOS 系统兼容，但不保证与所有设备或系统版本的兼容性。</li>
-      </ul>
+      <p>
+        请准确填写并核对用药信息。
+        您应合法使用应用，不得干扰服务、
+        恶意篡改数据或利用应用实施违法行为。
+        未经授权，不得将应用用于商业用途。
+      </p>
+
+      <h2>4. 提醒与服务可用性</h2>
+
+      <p>
+        设备电量、系统版本、通知和闹钟权限、
+        专注模式及其他设备设置可能影响提醒。
+        系统维护、升级或服务中断也可能影响部分功能。
+        请检查提醒设置，
+        并根据您的需要安排其他提醒方式。
+      </p>
 
       <h2>5. 功能变更</h2>
-      <ul>
-        <li><strong>功能优化：</strong>我们可能会根据用户反馈和技术发展，对应用功能进行优化和更新。</li>
-        <li><strong>功能调整：</strong>我们保留在必要时修改、暂停或终止部分功能的权利。</li>
-        <li><strong>功能新增：</strong>我们可能会新增功能，新功能可能对订阅用户免费或需要额外付费。</li>
-        <li><strong>功能移除：</strong>某些功能可能会被移除或替换，我们会尽可能提前通知用户。</li>
-        <li><strong>版本更新：</strong>应用会定期更新，更新后的版本可能包含新功能或修复问题。</li>
-      </ul>
 
-      <h2>6. 重要提示</h2>
+      <p>
+        我们可能为改善体验或适应系统变化
+        而新增、调整或停止部分功能。
+        涉及已购买权益的重要变更，
+        我们会依照适用法律和 App Store 规则处理
+        并通知您。
+      </p>
+
+      <h2>6. 用药安全提示</h2>
+
       <div class="notice">
-        <ul>
-          <li>本应用仅作为用药提醒工具，不提供医疗建议。</li>
-          <li>本应用不能替代专业医疗咨询。</li>
-          <li>您应该咨询医生或药剂师关于用药的任何问题。</li>
-          <li>我们不对因使用本应用而产生的任何医疗后果负责。</li>
-        </ul>
-        <p>请始终遵循医生或医疗专业人员的建议。</p>
+        <p>
+          PillTime 提供提醒、记录和统计工具，
+          不提供医疗建议、诊断或治疗。
+          药品识别可能出错。
+          请对照包装和说明书核实药名、剂量和单位。
+          有关服药、漏服或调整剂量的问题，
+          请咨询医生或药师。
+        </p>
       </div>
 
-      <h2>7. 关于您的数据</h2>
-      <ul>
-        <li>您对输入到应用中的所有数据负责。</li>
-        <li>我们建议您定期备份重要数据。</li>
-        <li>我们不对因设备丢失、损坏或数据丢失造成的损失负责。</li>
-        <li>删除应用将清除所有本地存储的数据。</li>
-      </ul>
-      <p>请妥善保管您的设备和数据。</p>
+      <h2>7. 本地数据与分享</h2>
 
-      <h2>8. 免责声明</h2>
-      <ul>
-        <li><strong>数据准确性：</strong>应用提供的数据分析仅供参考，不构成任何形式的建议或保证。</li>
-        <li><strong>损失责任：</strong>因使用本应用产生的任何直接或间接损失，我们不承担责任。</li>
-        <li><strong>第三方服务：</strong>应用可能使用第三方服务（如 App Store），我们对第三方服务的行为不承担责任。</li>
-        <li><strong>不可抗力：</strong>因不可抗力（如自然灾害、战争、网络攻击等）导致的服务中断，我们不承担责任。</li>
-        <li><strong>用户行为：</strong>因用户违规使用应用导致的任何后果，由用户自行承担。</li>
-      </ul>
+      <p>
+        用药数据保存在设备本地。
+        删除药品后，已有的历史服药记录会保留。
+        删除应用及其数据、更换或丢失设备
+        可能导致记录无法找回。
+        PillTime 不提供用药数据的 iCloud 同步、
+        应用内备份恢复或 JSON 导出。
+        您可以主动分享用药报告文本，
+        分享前请核对内容和接收方。
+        详情请参阅
+        <a href="privacy_policy.html?lang=zh">隐私政策</a>。
+      </p>
+
+      <h2>8. 责任范围</h2>
+
+      <p>
+        提醒与统计受设备状态、系统服务
+        和记录完整性的影响。
+        我们无法保证每次提醒都能送达或被听到。
+        因服务中断、数据缺失或第三方服务产生的责任，
+        依适用法律确定。
+        本条款不排除或限制依法不得排除或限制的责任，
+        也不影响您依法享有的消费者权益。
+      </p>
 
       <h2>9. 知识产权</h2>
-      <ul>
-        <li><strong>版权保护：</strong>应用的所有内容，包括但不限于文字、图片、图标、界面设计、代码等，均受版权保护。</li>
-        <li><strong>使用限制：</strong>未经授权，用户不得复制、修改、分发或商业使用应用的内容。</li>
-        <li><strong>用户内容：</strong>用户输入的药品数据归用户所有，但我们有权在应用内使用这些数据提供服务。</li>
-        <li><strong>商标保护：</strong>应用名称、标识等商标受法律保护，未经授权不得使用。</li>
-        <li><strong>技术保护：</strong>用户不得对应用进行逆向工程、反编译或其他技术破解行为。</li>
-      </ul>
-      <p>我们保留所有未明确授予的权利。</p>
 
-      <h2>10. 协议更新</h2>
-      <ul>
-        <li><strong>更新通知：</strong>本协议可能更新，重大变更时我们会通过应用内通知或其他方式告知用户。</li>
-        <li><strong>生效时间：</strong>更新后的协议在发布后立即生效。</li>
-        <li><strong>继续使用：</strong>继续使用应用表示您同意更新后的协议条款。</li>
-        <li><strong>不同意处理：</strong>如果您不同意更新后的协议，应停止使用应用并取消订阅。</li>
-        <li><strong>历史版本：</strong>您可以在应用内查看当前版本的使用条款。</li>
-      </ul>
-      <p>建议您定期查看本协议以了解最新条款。</p>
+      <p>
+        应用的代码、界面、文字、图标和商标受法律保护。
+        除适用法律或许可协议允许外，
+        未经授权不得复制、修改、分发、
+        反向工程或商业使用。
+        您保留对自行输入内容的权利。
+        应用按您的操作处理这些内容，
+        以提供相关功能。
+      </p>
 
-      <h2>11. 争议解决</h2>
-      <ul>
-        <li><strong>协商解决：</strong>如有争议，优先通过友好协商解决。</li>
-        <li><strong>适用法律：</strong>本协议适用中华人民共和国法律。</li>
-        <li><strong>管辖法院：</strong>如无法协商解决，争议应提交至应用开发者所在地有管辖权的人民法院解决。</li>
-        <li><strong>投诉渠道：</strong>您可以通过应用内反馈功能或邮箱 <a href="mailto:chenyisy@gmail.com">chenyisy@gmail.com</a> 联系我们。</li>
-        <li><strong>响应时间：</strong>我们会在 3 个工作日内回复您的咨询或投诉。</li>
-      </ul>
+      <h2>10. 条款更新</h2>
+
+      <p>
+        我们会在本页公布更新后的条款并标注日期。
+        重大变更将按适用要求另行通知，
+        并在需要时征得您的同意。
+        如您不接受更新，可停止使用应用。
+        如需停止续费，
+        请另行在 Apple 账户中取消订阅。
+      </p>
+
+      <h2>11. 适用法律与争议解决</h2>
+
+      <p>
+        本条款适用中华人民共和国法律。
+        双方可先协商解决争议。
+        协商不成时，
+        可向开发者所在地有管辖权的人民法院提起诉讼。
+        适用法律另有强制性规定的，依其规定。
+      </p>
 
       <h2>12. 联系我们</h2>
-      <p>如果您对本使用条款有任何疑问、建议或投诉，请通过以下方式联系我们：</p>
-      <ul>
-        <li><strong>邮箱：</strong><a href="mailto:chenyisy@gmail.com">chenyisy@gmail.com</a></li>
-        <li><strong>应用内反馈：</strong>通过应用内的反馈功能。</li>
-        <li><strong>响应时间：</strong>我们会在 3 个工作日内回复您的咨询。</li>
-        <li><strong>投诉处理：</strong>我们会认真处理您的投诉和建议。</li>
-        <li><strong>持续改进：</strong>您的反馈帮助我们持续改进服务质量。</li>
-      </ul>
 
-      <h2>重要声明</h2>
-      <p>使用本应用即表示您同意本使用条款的所有内容。如果您不同意本条款的任何内容，请停止使用本应用。</p>
-      <p>本使用条款可能更新，请定期查看。继续使用应用表示您同意更新后的条款。</p>
+      <p>
+        如有疑问、建议或投诉，请通过
+        <a href="mailto:chenyisy@gmail.com">chenyisy@gmail.com</a>
+        联系 WhiteRabbitLab。
+        我们会在 3 个工作日内回复。
+        请勿发送 Apple 账户密码、
+        支付凭证或无关的健康信息。
+      </p>
 
-      <div class="footer-note">
-        <p>本用户协议受中华人民共和国法律管辖。如发生争议，双方应友好协商解决；协商不成的，任何一方均可向有管辖权的人民法院提起诉讼。</p>
-        <p>本协议的解释权归 WhiteRabbitLab 所有。</p>
-      </div>
     </section>
 
-    <!-- ===================== 繁體中文 ===================== -->
+    <!-- ========================================
+         繁體中文
+    ========================================= -->
+
     <section class="lang-content" id="zh-tw" lang="zh-TW">
+
       <div class="hero">
-        <h1>服務條款</h1>
-        <p class="subtitle">歡迎使用 PillTime 應用。使用本應用即表示您同意遵守以下條款和條件。</p>
-        <p class="update">最後更新時間：2026年10月28日</p>
+
+        <h1>PillTime 服務條款</h1>
+
+        <p class="update">
+          修訂日期：2026 年 12 月 29 日
+        </p>
+
+        <p class="subtitle">
+          歡迎使用 WhiteRabbitLab 提供的 PillTime。
+          請在使用應用程式或確認訂閱前閱讀本條款及
+          <a href="privacy_policy.html?lang=zh-tw">隱私政策</a>。
+          使用本應用程式即表示您同意本條款。
+        </p>
+
       </div>
 
       <h2>1. 服務說明</h2>
-      <p>本應用為用藥管理工具，提供以下功能：</p>
-      <ul>
-        <li><strong>用藥提醒：</strong>設定定時提醒，支援每日、間隔、多時段等多種頻率模式。</li>
-        <li><strong>用藥記錄：</strong>記錄每次服藥情況，包括完成、漏服、推遲等狀態。</li>
-        <li><strong>藥品掃描：</strong>使用相機掃描藥品包裝，智慧識別藥品名稱，支援簡體中文、繁體中文、英文。</li>
-        <li><strong>藥品管理：</strong>新增、編輯、刪除藥品資訊，支援自訂劑量、單位、備註。</li>
-        <li><strong>完成率統計：</strong>查看今日、本週、本月的服藥完成率，並以直觀的環形進度圖展示。</li>
-        <li><strong>主畫面小工具：</strong>在主畫面快速查看今日用藥提醒，一鍵完成用藥記錄。</li>
-        <li><strong>資料匯出：</strong>匯出用藥記錄資料，格式為 JSON，便於備份和資料分析。該功能屬於訂閱功能。</li>
-      </ul>
+
+      <p>
+        PillTime 可免費下載。
+        您可以瀏覽首頁及設定，
+        查看裝置上已有的藥品及歷史紀錄，
+        並登記已有藥品的服藥情況。
+      </p>
+
+      <p>
+        從第一種藥品開始，
+        新增藥品、建立新的用藥計畫及使用主畫面小工具
+        均需要有效的 PillTime Pro 權益。
+        關閉訂閱頁面不會開始試用，
+        也不會建立用藥計畫。
+      </p>
+
+      <p>
+        您可以為不同藥品設定劑量、服藥時間及頻率，
+        記錄服藥情況並查看進度。
+        掃描藥盒時，請在新增前核對辨識結果。
+        提醒需要相應的系統權限，
+        鬧鐘提醒還需要裝置及系統支援。
+      </p>
+
+      <p>
+        您可依藥品選擇一般提醒或加強提醒。
+        一般提醒使用系統通知。
+        加強提醒在 iOS 26 及以上版本、
+        裝置支援且已獲授權時，優先使用系統鬧鐘。
+        鬧鐘無法使用且已允許通知時，
+        應用程式可改用加強通知。
+        停止鬧鐘不會自動登記為已服藥。
+      </p>
+
+      <p>
+        有紀錄後，您可在藥品詳細資訊中依週、月、年
+        或全部期間查看趨勢及明細。
+        計畫用藥的完成率以已服用次數除以已服用、
+        漏服及主動跳過次數的總和計算。
+        待確認次數另行列出。
+        按需服用另行統計。
+        統計僅反映已儲存的任務及紀錄，
+        無法核實實際服藥行為。
+      </p>
 
       <h2>2. 訂閱服務</h2>
-      <p>應用提供高級功能訂閱服務：</p>
-      <ul>
-        <li><strong>訂閱內容：</strong>包括無限制藥品管理、資料匯出等高級功能。</li>
-        <li><strong>訂閱方式：</strong>訂閱服務通過 App Store 進行，遵循 Apple 的訂閱條款和隱私政策。</li>
-        <li><strong>訂閱管理：</strong>您可以在 Apple 帳戶訂閱設定中管理或取消訂閱。</li>
-        <li><strong>免費體驗期：</strong>部分訂閱計劃可能提供免費試用期，具體以 App Store 顯示為準。</li>
-      </ul>
 
-      <h3>訂閱選項</h3>
-      <p>具體訂閱項目、價格、試用期和購買條件以 App Store 實際展示與購買頁為準。</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>訂閱或權益類型</th><th>說明</th><th>續訂或有效期</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>週訂閱</td><td>按週付費，獲得高級功能權益。</td><td>自動續訂，除非您在目前計費週期結束前至少 24 小時取消。</td></tr>
-            <tr><td>年訂閱</td><td>按年付費，獲得高級功能權益。</td><td>自動續訂，除非您在訂閱到期前至少 24 小時取消。</td></tr>
-            <tr><td>終身會員（舊版）</td><td>若您曾購買「終身會員」，該權益為當時的一次性購買權益。</td><td>持續有效；新用戶是否提供該選項以應用內與 App Store 展示為準。</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <p>
+        PillTime Pro 提供按週及按年自動續訂的訂閱方案。
+        週訂閱按週計費，年訂閱按年計費。
+        Apple 透過您的 Apple 帳號收款。
+        確認購買前，請查看 App Store 顯示的價格、
+        計費週期及優惠條件。
+      </p>
 
-      <ul>
-        <li><strong>價格資訊：</strong>訂閱價格會在購買時明確顯示，我們保留根據市場情況調整價格的權利。</li>
-        <li><strong>退款政策：</strong>訂閱服務遵循 App Store 的退款政策。</li>
-      </ul>
+      <h3>免費試用</h3>
+
+      <p>
+        當 App Store 提供試用優惠時，
+        符合資格的使用者可在 App Store
+        確認訂閱後開始免費試用。
+        試用期間享有完整的 Pro 權益。
+        試用資格及期限以購買頁面為準。
+        若未及時取消，試用結束後將依所選方案收費
+        並自動續訂。
+        沒有試用優惠時，確認購買即收費。
+      </p>
+
+      <h3>續訂與取消</h3>
+
+      <p>
+        如不希望續訂，請在試用期或目前計費週期結束前
+        至少 24 小時，
+        前往 iPhone「設定」中的 Apple 帳號，
+        選擇「訂閱項目」並取消訂閱。
+        刪除應用程式不會取消訂閱。
+        退款申請由 Apple 依其政策處理。
+      </p>
+
+      <h3>權益到期與恢復</h3>
+
+      <p>
+        關閉自動續訂後，
+        權益有效期限以 App Store 顯示為準。
+        Pro 到期後，仍啟用的用藥計畫
+        會依裝置設定及權限繼續提醒。
+        您仍可查看已有藥品及歷史紀錄、
+        登記服藥情況、停用或刪除藥品。
+        新增藥品、建立或恢復用藥計畫，
+        以及使用主畫面小工具，
+        需要有效的 Pro 權益。
+      </p>
+
+      <p>
+        如已購買，請使用購買時的 Apple 帳號
+        選擇「恢復購買」。
+        恢復購買僅會恢復有效權益，
+        無法找回已刪除的本機用藥資料。
+        先前購買的有效終身會員權益將繼續保留，
+        無須續訂。
+      </p>
 
       <h2>3. 使用規範</h2>
-      <p>用戶使用本應用時應遵守以下規範：</p>
-      <ul>
-        <li><strong>合法使用：</strong>用戶應合理使用應用，不得用於違法或不當目的。</li>
-        <li><strong>禁止行為：</strong>
-          <ul>
-            <li>不得利用應用進行任何違法活動。</li>
-            <li>不得干擾或破壞應用的正常運行。</li>
-            <li>不得惡意攻擊或篡改應用資料。</li>
-            <li>不得將應用用於商業用途，除非獲得明確授權。</li>
-          </ul>
-        </li>
-        <li><strong>資料真實性：</strong>用戶應確保輸入的藥品資訊真實準確。</li>
-        <li><strong>文明使用：</strong>用戶在應用內應文明用語，不得發布不當內容。</li>
-      </ul>
-      <p>違反上述條款可能導致您的使用權限被終止。</p>
 
-      <h2>4. 服務可用性</h2>
-      <ul>
-        <li><strong>服務穩定性：</strong>我們努力保持服務穩定，但不保證 100% 的可用性。</li>
-        <li><strong>服務中斷：</strong>由於技術維護、系統升級或不可抗力等原因，服務可能會暫時中斷。</li>
-        <li><strong>資料備份：</strong>建議用戶定期備份重要資料，我們對因服務中斷導致的資料丟失不承擔責任。</li>
-        <li><strong>兼容性：</strong>我們努力確保應用與最新版本的 iOS 系統兼容，但不保證與所有設備或系統版本的兼容性。</li>
-      </ul>
+      <p>
+        請正確填寫並核對用藥資訊。
+        您應合法使用應用程式，不得干擾服務、
+        惡意竄改資料或利用應用程式從事違法行為。
+        未經授權，不得將應用程式用於商業用途。
+      </p>
+
+      <h2>4. 提醒與服務可用性</h2>
+
+      <p>
+        裝置電量、系統版本、通知及鬧鐘權限、
+        專注模式及其他裝置設定可能影響提醒。
+        系統維護、升級或服務中斷也可能影響部分功能。
+        請檢查提醒設定，
+        並依您的需要安排其他提醒方式。
+      </p>
 
       <h2>5. 功能變更</h2>
-      <ul>
-        <li><strong>功能優化：</strong>我們可能會根據用戶反饋和技術發展，對應用功能進行優化和更新。</li>
-        <li><strong>功能調整：</strong>我們保留在必要時修改、暫停或終止部分功能的權利。</li>
-        <li><strong>功能新增：</strong>我們可能會新增功能，新功能可能對訂閱用戶免費或需要額外付費。</li>
-        <li><strong>功能移除：</strong>某些功能可能會被移除或替換，我們會盡可能提前通知用戶。</li>
-        <li><strong>版本更新：</strong>應用會定期更新，更新後的版本可能包含新功能或修復問題。</li>
-      </ul>
 
-      <h2>6. 重要提示</h2>
+      <p>
+        我們可能為改善使用體驗或因應系統變化
+        而新增、調整或停止部分功能。
+        涉及已購買權益的重要變更，
+        我們會依照適用法律及 App Store 規則處理
+        並通知您。
+      </p>
+
+      <h2>6. 用藥安全提示</h2>
+
       <div class="notice">
-        <ul>
-          <li>本應用僅作為用藥提醒工具，不提供醫療建議。</li>
-          <li>本應用不能替代專業醫療諮詢。</li>
-          <li>您應該諮詢醫生或藥劑師關於用藥的任何問題。</li>
-          <li>我們不對因使用本應用而產生的任何醫療後果負責。</li>
-        </ul>
-        <p>請始終遵循醫生或醫療專業人員的建議。</p>
+        <p>
+          PillTime 提供提醒、記錄及統計工具，
+          不提供醫療建議、診斷或治療。
+          藥品辨識可能出錯。
+          請對照包裝及說明書核實藥名、劑量及單位。
+          有關服藥、漏服或調整劑量的問題，
+          請諮詢醫師或藥師。
+        </p>
       </div>
 
-      <h2>7. 關於您的資料</h2>
-      <ul>
-        <li>您對輸入到應用中的所有資料負責。</li>
-        <li>我們建議您定期備份重要資料。</li>
-        <li>我們不對因設備丟失、損壞或資料丟失造成的損失負責。</li>
-        <li>刪除應用將清除所有本地儲存的資料。</li>
-      </ul>
-      <p>請妥善保管您的設備和資料。</p>
+      <h2>7. 本機資料與分享</h2>
 
-      <h2>8. 免責聲明</h2>
-      <ul>
-        <li><strong>資料準確性：</strong>應用提供的資料分析僅供參考，不構成任何形式的建議或保證。</li>
-        <li><strong>損失責任：</strong>因使用本應用產生的任何直接或間接損失，我們不承擔責任。</li>
-        <li><strong>第三方服務：</strong>應用可能使用第三方服務（如 App Store），我們對第三方服務的行為不承擔責任。</li>
-        <li><strong>不可抗力：</strong>因不可抗力（如自然災害、戰爭、網絡攻擊等）導致的服務中斷，我們不承擔責任。</li>
-        <li><strong>用戶行為：</strong>因用戶違規使用應用導致的任何後果，由用戶自行承擔。</li>
-      </ul>
+      <p>
+        用藥資料儲存於裝置本機。
+        刪除藥品後，已有的歷史服藥紀錄將保留。
+        刪除應用程式及其資料、更換或遺失裝置
+        可能導致紀錄無法找回。
+        PillTime 不提供用藥資料的 iCloud 同步、
+        應用程式內備份還原或 JSON 匯出。
+        您可以主動分享用藥報告文字，
+        分享前請核對內容及接收方。
+        詳情請參閱
+        <a href="privacy_policy.html?lang=zh-tw">隱私政策</a>。
+      </p>
 
-      <h2>9. 知識產權</h2>
-      <ul>
-        <li><strong>版權保護：</strong>應用的所有內容，包括但不限於文字、圖片、圖標、界面設計、代碼等，均受版權保護。</li>
-        <li><strong>使用限制：</strong>未經授權，用戶不得複製、修改、分發或商業使用應用的內容。</li>
-        <li><strong>用戶內容：</strong>用戶輸入的藥品資料歸用戶所有，但我們有權在應用內使用這些資料提供服務。</li>
-        <li><strong>商標保護：</strong>應用名稱、標識等商標受法律保護，未經授權不得使用。</li>
-        <li><strong>技術保護：</strong>用戶不得對應用進行逆向工程、反編譯或其他技術破解行為。</li>
-      </ul>
-      <p>我們保留所有未明確授予的權利。</p>
+      <h2>8. 責任範圍</h2>
 
-      <h2>10. 協議更新</h2>
-      <ul>
-        <li><strong>更新通知：</strong>本協議可能更新，重大變更時我們會通過應用內通知或其他方式告知用戶。</li>
-        <li><strong>生效時間：</strong>更新後的協議在發布後立即生效。</li>
-        <li><strong>繼續使用：</strong>繼續使用應用表示您同意更新後的協議條款。</li>
-        <li><strong>不同意處理：</strong>如果您不同意更新後的協議，應停止使用應用並取消訂閱。</li>
-        <li><strong>歷史版本：</strong>您可以在應用內查看當前版本的使用條款。</li>
-      </ul>
-      <p>建議您定期查看本協議以了解最新條款。</p>
+      <p>
+        提醒及統計受裝置狀態、系統服務
+        及紀錄完整性的影響。
+        我們無法保證每次提醒均能送達或被聽見。
+        因服務中斷、資料缺失或第三方服務所產生的責任，
+        依適用法律確定。
+        本條款不排除或限制依法不得排除或限制的責任，
+        亦不影響您依法享有的消費者權益。
+      </p>
 
-      <h2>11. 爭議解決</h2>
-      <ul>
-        <li><strong>協商解決：</strong>如有爭議，優先通過友好協商解決。</li>
-        <li><strong>適用法律：</strong>本協議適用中華人民共和國法律。</li>
-        <li><strong>管轄法院：</strong>如無法協商解決，爭議應提交至應用開發者所在地有管轄權的人民法院解決。</li>
-        <li><strong>投訴渠道：</strong>您可以通過應用內反饋功能或郵箱 <a href="mailto:chenyisy@gmail.com">chenyisy@gmail.com</a> 聯繫我們。</li>
-        <li><strong>響應時間：</strong>我們會在 3 個工作日內回覆您的諮詢或投訴。</li>
-      </ul>
+      <h2>9. 智慧財產權</h2>
 
-      <h2>12. 聯繫我們</h2>
-      <p>如果您對本使用條款有任何疑問、建議或投訴，請通過以下方式聯繫我們：</p>
-      <ul>
-        <li><strong>郵箱：</strong><a href="mailto:chenyisy@gmail.com">chenyisy@gmail.com</a></li>
-        <li><strong>應用內反饋：</strong>通過應用內的反饋功能。</li>
-        <li><strong>響應時間：</strong>我們會在 3 個工作日內回覆您的諮詢。</li>
-        <li><strong>投訴處理：</strong>我們會認真處理您的投訴和建議。</li>
-        <li><strong>持續改進：</strong>您的反饋幫助我們持續改進服務質量。</li>
-      </ul>
+      <p>
+        應用程式的程式碼、介面、文字、圖示及商標受法律保護。
+        除適用法律或授權協議允許外，
+        未經授權不得複製、修改、散布、
+        進行逆向工程或商業使用。
+        您保留對自行輸入內容的權利。
+        應用程式依您的操作處理這些內容，
+        以提供相關功能。
+      </p>
 
-      <h2>重要聲明</h2>
-      <p>使用本應用即表示您同意本使用條款的所有內容。如果您不同意本條款的任何內容，請停止使用本應用。</p>
-      <p>本使用條款可能更新，請定期查看。繼續使用應用表示您同意更新後的條款。</p>
+      <h2>10. 條款更新</h2>
 
-      <div class="footer-note">
-        <p>本用戶協議受中華人民共和國法律管轄。如發生爭議，雙方應友好協商解決；協商不成的，任何一方均可向有管轄權的人民法院提起訴訟。</p>
-        <p>本協議的解釋權歸 WhiteRabbitLab 所有。</p>
-      </div>
+      <p>
+        我們會在本頁公布更新後的條款並標註日期。
+        重大變更將依適用要求另行通知，
+        並於必要時取得您的同意。
+        如您不接受更新，可停止使用應用程式。
+        如需停止續費，
+        請另行在 Apple 帳號中取消訂閱。
+      </p>
+
+      <h2>11. 適用法律與爭議解決</h2>
+
+      <p>
+        本條款適用中華人民共和國法律。
+        雙方可先協商解決爭議。
+        協商不成時，
+        可向開發者所在地有管轄權的人民法院提起訴訟。
+        適用法律另有強制性規定的，依其規定。
+      </p>
+
+      <h2>12. 聯絡我們</h2>
+
+      <p>
+        如有疑問、建議或申訴，請透過
+        <a href="mailto:chenyisy@gmail.com">chenyisy@gmail.com</a>
+        聯絡 WhiteRabbitLab。
+        我們會在 3 個工作日內回覆。
+        請勿傳送 Apple 帳號密碼、
+        付款憑證或無關的健康資訊。
+      </p>
+
     </section>
 
-    <!-- ===================== English ===================== -->
+    <!-- ========================================
+         English
+    ========================================= -->
+
     <section class="lang-content" id="en" lang="en">
+
       <div class="hero">
-        <h1>Terms of Service</h1>
-        <p class="subtitle">Welcome to the PillTime application. By using this application, you agree to comply with the following terms and conditions.</p>
-        <p class="update">Last Updated: October 28, 2026</p>
+
+        <h1>PillTime Terms of Service</h1>
+
+        <p class="update">
+          Revised: December 29, 2026
+        </p>
+
+        <p class="subtitle">
+          Welcome to PillTime, provided by WhiteRabbitLab.
+          Please read these Terms of Service and our
+          <a href="privacy_policy.html?lang=en">Privacy Policy</a>
+          before using the app or confirming a subscription.
+          By using the app, you agree to these Terms.
+        </p>
+
       </div>
 
       <h2>1. Service Description</h2>
-      <p>This application is a medication management tool that provides the following features:</p>
-      <ul>
-        <li><strong>Medication Reminders:</strong> Set scheduled reminders with multiple frequency modes, including daily, interval, and multi-time slots.</li>
-        <li><strong>Medication Tracking:</strong> Record each medication dose, including completed, missed, and postponed statuses.</li>
-        <li><strong>Medication Scanning:</strong> Use your camera to scan medication packaging and intelligently recognize medication names (supports Simplified Chinese, Traditional Chinese, and English).</li>
-        <li><strong>Medication Management:</strong> Add, edit, and delete medication information with support for custom dosage, units, and notes.</li>
-        <li><strong>Completion Rate Statistics:</strong> View today's, this week's, and this month's medication completion rates in an intuitive circular progress chart.</li>
-        <li><strong>Home Screen Widget:</strong> Quickly view today's medication reminders on your Home Screen and complete medication records with one tap.</li>
-        <li><strong>Data Export:</strong> Export medication record data in JSON format for backup and data analysis (Premium feature).</li>
-      </ul>
+
+      <p>
+        PillTime is free to download.
+        You can browse the Home and Settings screens,
+        view existing medications and medication history
+        stored on your device, and log doses for existing medications.
+      </p>
+
+      <p>
+        Adding medications, starting with your first medication,
+        creating new medication schedules, and using Home Screen
+        widgets require an active PillTime Pro entitlement.
+        Dismissing the subscription screen does not start
+        a free trial or create a medication schedule.
+      </p>
+
+      <p>
+        You can set dosages, medication times, and dosing frequencies
+        for individual medications, log doses, and track your progress.
+        When scanning medication packaging, please verify
+        the recognition results before adding a medication.
+        Reminders require the appropriate system permissions.
+        Alarm-based reminders also require compatible
+        devices and operating systems.
+      </p>
+
+      <p>
+        You can choose Standard Reminders or Enhanced Reminders
+        for individual medications.
+        Standard Reminders use system notifications.
+        Enhanced Reminders prioritize system alarms on
+        iOS 26 and later when supported by your device
+        and authorized by you.
+        If alarms are unavailable and notification permission
+        has been granted, the app may use enhanced notifications instead.
+        Stopping an alarm does not automatically mark
+        a medication dose as taken.
+      </p>
+
+      <p>
+        Once medication records are available,
+        you can view trends and detailed records for individual
+        medications by week, month, year, or all time.
+        The completion rate for scheduled medication doses
+        is calculated by dividing the number of doses marked
+        as taken by the total number of doses marked as taken,
+        missed, or intentionally skipped.
+        Doses awaiting confirmation are listed separately.
+        As-needed doses are tracked separately.
+        Statistics reflect only the saved tasks and records
+        and cannot verify whether medication was actually taken.
+      </p>
 
       <h2>2. Subscription Service</h2>
-      <p>The application provides premium feature subscription services:</p>
-      <ul>
-        <li><strong>Subscription Content:</strong> Includes unlimited medication management, data export, and other premium features.</li>
-        <li><strong>Subscription Method:</strong> Subscriptions are processed through the App Store, following Apple's subscription terms and privacy policy.</li>
-        <li><strong>Subscription Management:</strong> You can manage or cancel your subscription in your Apple Account subscription settings.</li>
-        <li><strong>Free Trial Period:</strong> Some subscription plans may offer a free trial period, as shown in the App Store.</li>
-     
+
+      <p>
+        PillTime Pro offers weekly and annual
+        auto-renewable subscription plans.
+        Weekly subscriptions are billed weekly,
+        and annual subscriptions are billed annually.
+        Apple processes payments through your Apple Account.
+        Before confirming a purchase, please review the price,
+        billing period, and offer conditions displayed
+        in the App Store.
+      </p>
+
+      <h3>Free Trials</h3>
+
+      <p>
+        When a free trial offer is available through the App Store,
+        eligible users can start a free trial after confirming
+        their subscription through the App Store.
+        Full Pro access is available during the trial period.
+        Trial eligibility and duration are subject to
+        the information displayed on the purchase screen.
+        Unless canceled in time, the subscription will be charged
+        according to the selected plan when the trial ends
+        and will renew automatically.
+        If no free trial offer is available,
+        payment is charged upon confirmation of the purchase.
+      </p>
+
+      <h3>Renewal and Cancellation</h3>
+
+      <p>
+        If you do not wish to renew your subscription,
+        cancel it at least 24 hours before the end of
+        the free trial or current billing period.
+        On your iPhone, open Settings, select your Apple Account,
+        choose Subscriptions, and cancel the subscription.
+        Deleting the app does not cancel your subscription.
+        Refund requests are handled by Apple
+        in accordance with its policies.
+      </p>
+
+      <h3>Entitlement Expiration and Restoration</h3>
+
+      <p>
+        After auto-renewal is turned off,
+        the entitlement expiration date is determined
+        by the information displayed in the App Store.
+        When Pro access expires, medication schedules
+        that remain enabled will continue to provide reminders,
+        subject to your device settings and permissions.
+        You can still view existing medications and medication history,
+        log doses, deactivate medications, or delete medications.
+        Adding medications, creating or reactivating medication
+        schedules, and using Home Screen widgets
+        require an active Pro entitlement.
+      </p>
+
+      <p>
+        If you have already made a purchase,
+        use the Apple Account associated with the original purchase
+        and select Restore Purchases.
+        Restoring purchases only restores valid entitlements
+        and cannot recover deleted local medication data.
+        Valid lifetime memberships purchased previously
+        remain available and do not require renewal.
+      </p>
+
+      <h2>3. Acceptable Use</h2>
+
+      <p>
+        Please enter and verify medication information accurately.
+        You must use the app lawfully and must not interfere
+        with the service, maliciously alter data,
+        or use the app for unlawful activities.
+        Commercial use of the app is not permitted
+        without authorization.
+      </p>
+
+      <h2>4. Reminders and Service Availability</h2>
+
+      <p>
+        Device battery level, operating system version,
+        notification and alarm permissions, Focus modes,
+        and other device settings may affect reminders.
+        System maintenance, updates, or service interruptions
+        may also affect certain features.
+        Please review your reminder settings and arrange
+        alternative reminder methods as needed.
+      </p>
+
+      <h2>5. Changes to Features</h2>
+
+      <p>
+        We may add, modify, or discontinue certain features
+        to improve the user experience or adapt to system changes.
+        Material changes affecting purchased entitlements
+        will be handled in accordance with applicable laws
+        and App Store rules, and we will notify you
+        of such changes.
+      </p>
+
+      <h2>6. Medication Safety Notice</h2>
+
+      <div class="notice">
+        <p>
+          PillTime provides tools for reminders,
+          medication tracking, and statistics.
+          It does not provide medical advice,
+          diagnosis, or treatment.
+          Medication recognition may be inaccurate.
+          Please verify medication names, dosages, and units
+          against the medication packaging and instructions.
+          For questions about taking medication,
+          missed doses, or dosage adjustments,
+          consult your doctor or pharmacist.
+        </p>
+      </div>
+
+      <h2>7. Local Data and Sharing</h2>
+
+      <p>
+        Medication data is stored locally on your device.
+        Existing medication history is retained
+        after a medication is deleted.
+        Deleting the app and its data, replacing your device,
+        or losing your device may result in records
+        that cannot be recovered.
+        PillTime does not provide iCloud synchronization
+        of medication data, in-app backup and restoration,
+        or JSON export.
+        You may choose to share medication report text.
+        Please review the content and recipient before sharing.
+        For more information, please refer to our
+        <a href="privacy_policy.html?lang=en">Privacy Policy</a>.
+      </p>
+
+      <h2>8. Scope of Liability</h2>
+
+      <p>
+        Reminders and statistics are affected by device conditions,
+        system services, and the completeness of your records.
+        We cannot guarantee that every reminder
+        will be delivered or heard.
+        Liability arising from service interruptions,
+        missing data, or third-party services
+        will be determined in accordance with applicable law.
+        Nothing in these Terms excludes or limits
+        any liability that cannot lawfully be excluded or limited,
+        or affects your statutory consumer rights.
+      </p>
+
+      <h2>9. Intellectual Property</h2>
+
+      <p>
+        The app's source code, interface, text,
+        icons, and trademarks are protected by law.
+        Except as permitted by applicable law
+        or a license agreement, you may not copy,
+        modify, distribute, reverse engineer,
+        or commercially use the app without authorization.
+        You retain your rights to the content you enter.
+        The app processes this content in accordance
+        with your actions to provide the relevant features.
+      </p>
+
+      <h2>10. Updates to These Terms</h2>
+
+      <p>
+        We will publish updated Terms on this page
+        and indicate the revision date.
+        Material changes will be communicated separately
+        as required by applicable law,
+        and we will obtain your consent when necessary.
+        If you do not accept the updated Terms,
+        you may stop using the app.
+        To stop future subscription charges,
+        you must separately cancel your subscription
+        through your Apple Account.
+      </p>
+
+      <h2>11. Governing Law and Dispute Resolution</h2>
+
+      <p>
+        These Terms are governed by the laws
+        of the People's Republic of China.
+        The parties may first seek to resolve disputes
+        through negotiation.
+        If negotiations fail, proceedings may be brought
+        before a people's court with competent jurisdiction
+        in the developer's location.
+        Any mandatory provisions of applicable law
+        shall take precedence.
+      </p>
+
+      <h2>12. Contact Us</h2>
+
+      <p>
+        If you have any questions, suggestions, or complaints,
+        please contact WhiteRabbitLab at
+        <a href="mailto:chenyisy@gmail.com">chenyisy@gmail.com</a>.
+        We will respond within three business days.
+        Please do not send your Apple Account password,
+        payment credentials, or unrelated health information.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================
+       Language switching
+  ========================================= -->
+
+  <script>
+    const languageConfig = {
+      "zh": {
+        htmlLang: "zh-CN",
+        title: "服务条款 | PillTime",
+        description:
+          "PillTime 服务条款 - 了解应用使用条款、订阅规则、用药安全提示及联系方式。",
+        label: "🌐 选择语言 / Language",
+        ariaLabel: "选择语言"
+      },
+
+      "zh-tw": {
+        htmlLang: "zh-TW",
+        title: "服務條款 | PillTime",
+        description:
+          "PillTime 服務條款 - 瞭解應用程式使用條款、訂閱規則、用藥安全提示及聯絡方式。",
+        label: "🌐 選擇語言 / Language",
+        ariaLabel: "選擇語言"
+      },
+
+      "en": {
+        htmlLang: "en",
+        title: "Terms of Service | PillTime",
+        description:
+          "PillTime Terms of Service - Learn about app usage, subscription terms, medication safety, and contact information.",
+        label: "🌐 Language",
+        ariaLabel: "Select language"
+      }
+    };
+
+    function normalizeLanguage(language) {
+      if (!language) {
+        return null;
+      }
+
+      const value = String(language)
+        .trim()
+        .toLowerCase()
+        .replace(/_/g, "-");
+
+      if (
+        value === "zh-tw" ||
+        value === "zh-hk" ||
+        value === "zh-mo" ||
+        value.startsWith("zh-hant")
+      ) {
+        return "zh-tw";
+      }
+
+      if (value === "zh" || value.startsWith("zh-")) {
+        return "zh";
+      }
+
+      if (value === "en" || value.startsWith("en-")) {
+        return "en";
+      }
+
+      return null;
+    }
+
+    function switchLang(
+      language,
+      savePreference = true,
+      scrollToTop = true
+    ) {
+      const selectedLanguage =
+        normalizeLanguage(language) || "en";
+
+      const config = languageConfig[selectedLanguage];
+
+      // Switch visible language section.
+
+      document.querySelectorAll(".lang-content")
+        .forEach(function (section) {
+          section.classList.toggle(
+            "active",
+            section.id === selectedLanguage
+          );
+        });
+
+      // Synchronize language selector.
+
+      const selector = document.getElementById("lang-select");
+
+      selector.value = selectedLanguage;
+
+      selector.setAttribute(
+        "aria-label",
+        config.ariaLabel
+      );
+
+      // Update language label.
+
+      document.getElementById("lang-label")
+        .textContent = config.label;
+
+      // Update document language and metadata.
+
+      document.documentElement.lang = config.htmlLang;
+      document.title = config.title;
+
+      const description = document.querySelector(
+        'meta[name="description"]'
+      );
+
+      if (description) {
+        description.setAttribute(
+          "content",
+          config.description
+        );
+      }
+
+      // Remember language preference on this device.
+
+      if (savePreference) {
+        try {
+          localStorage.setItem(
+            "pilltime_terms_language",
+            selectedLanguage
+          );
+        } catch (error) {
+          // Language switching remains available
+          // if localStorage is disabled.
+        }
+
+        // Keep the URL language parameter synchronized.
+
+        try {
+          const url = new URL(window.location.href);
+
+          url.searchParams.set(
+            "lang",
+            selectedLanguage
+          );
+
+          window.history.replaceState(
+            null,
+            "",
+            url.toString()
+          );
+        } catch (error) {
+          // URL updates are optional.
+        }
+      }
+
+      if (scrollToTop) {
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: "instant"
+        });
+      }
+    }
+
+    function getInitialLanguage() {
+
+      // Priority 1: Explicit URL language parameter.
+
+      try {
+        const params = new URLSearchParams(
+          window.location.search
+        );
+
+        const urlLanguage = normalizeLanguage(
+          params.get("lang")
+        );
+
+        if (urlLanguage) {
+          return urlLanguage;
+        }
+      } catch (error) {
+        // Continue to the next language source.
+      }
+
+      // Priority 2: Previously selected language.
+
+      try {
+        const savedLanguage = normalizeLanguage(
+          localStorage.getItem(
+            "pilltime_terms_language"
+          )
+        );
+
+        if (savedLanguage) {
+          return savedLanguage;
+        }
+
+        // Reuse the privacy policy language preference
+        // if no Terms of Service preference is available.
+
+        const privacyLanguage = normalizeLanguage(
+          localStorage.getItem(
+            "pilltime_privacy_language"
+          )
+        );
+
+        if (privacyLanguage) {
+          return privacyLanguage;
+        }
+      } catch (error) {
+        // Continue if localStorage is unavailable.
+      }
+
+      // Priority 3: Browser or device language.
+
+      const browserLanguage = normalizeLanguage(
+        navigator.language ||
+        navigator.userLanguage
+      );
+
+      if (browserLanguage) {
+        return browserLanguage
